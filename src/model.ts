@@ -22,7 +22,7 @@ export interface Station extends Partial<Point>{name:string;en:string;id:string;
 export type Flag='yes'|'no'|'unknown'
 export type Session={date:string;start:string|null;end:string|null;flex?:boolean;estimated?:boolean;url?:string}
 export interface EventData extends Partial<Point>{
- id:string;title:string;title_en?:string;description?:string;description_en?:string;categories:Category[];organizer?:string;venue?:string;venue_en?:string;address?:string;district?:string;region?:string;
+ id:string;title:string;title_en?:string;description?:string;description_en?:string;categories:Category[];organizer?:string;venue?:string;venue_en?:string;address?:string;address_en?:string;hours?:string;hours_en?:string;closures?:string;venue_source?:string;district?:string;region?:string;
  sessions:Session[];time_zone:'Asia/Hong_Kong';currency:'HKD';ticket_price_min?:number;ticket_price_max?:number;price_text?:string;free_status:Flag;
  booking_required:Flag;booking_status:'open'|'closed'|'sold_out'|'waitlist'|'unknown';booking_url?:string;booking_deadline?:string;booking_evidence?:string;account?:Flag;
  official_url?:string;source_name:string;source_url:string;fetched_at:string;verified_at?:string;confidence:number;source_type:string;last_seen_at:string;cancellation_state:string;language?:string;accessibility?:string;original_text?:string;raw_source_reference:string;category_evidence?:string;links?:string[];mood?:string;space?:string;social?:string

@@ -5,6 +5,7 @@ import {asset,initial,type Dataset,type Lang,type Patch,type SearchIntent,type T
 import {translator} from './i18n.ts'
 import {Chips,Filters,type Props} from './Filters.tsx'
 import './style.css'
+import {Health} from './Health.tsx'
 export function read<T,>(k:string,value:T):T{try{return JSON.parse(localStorage.getItem('hk.'+k)||'null')??value}catch{return value}}
 export function useLocal<T,>(key:string,def:T){
  const [value,set]=useState<T>(()=>read(key,def))
@@ -33,7 +34,8 @@ export function Hero({t,patch}:Props){
 }
 const empty:Dataset={version:1,events:[],stations:[],sources:[],credit:''}
 export interface AppProps extends Props {data:Dataset;route:number;refresh:()=>void;lang:Lang}
-function Content({route,data,q,t}:AppProps){
+function Content({route,data,q,t,refresh}:AppProps){
+ if(route===3)return <Health {...{t,data,refresh}}/>
  return <section className="surface"><h2>{t(['探索活動','我的行程','我的收藏','資料來源'][route],nav[route])}</h2><p>{data.events.length} · {q.q}</p><Database/></section>
 }
 function App(){

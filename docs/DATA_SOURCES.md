@@ -10,3 +10,8 @@
 |[OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/)|只在地圖視圖按視窗載入，保留署名、Referer 及 HTTP 快取。不批量抓圖，不離線儲存地圖。自動測試攔截圖磚。|
 
 資料及相關知識產權屬香港特別行政區政府、康樂及文化事務署、運輸署及各相關機構。來源 DATA.GOV.HK。使用與再分發須遵守[使用條款](https://data.gov.hk/en/terms-and-conditions)，包括保留署名。程式授權不涵蓋這些資料。沒有採集需登入的網頁、第三方海報或售票庫存。EventHK 不採用。其他機構須另行審查公開介面和授權。
+
+## 地理及開放資訊
+[康文署場地目錄](https://www.lcsd.gov.hk/datagovhk/venue/venue.json) 以場地名稱匹配地址、開放時間原文與特別安排。[港鐵](https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv) 提供車站清單。[運輸署](https://static.data.gov.hk/td/pt-headway-tc/stops.txt) 同名公共交通站點為距離參考點，以 TD stop_id 追溯。無匹配時保留站名供外部地圖規劃。
+
+LCSD 按節目編號、售票網按節目連結識別。同場地共用專屬售票連結，或節目名稱、場館及首場相同才跨源合併。名稱不同的場次可能保留。confidence 為資料完整度分數，並非真實性概率。fetched_at 是下載批次起點，verified_at 僅用於額外核實，無此欄即未另核。官方票務連結取自批次白名單欄位。LCSD 地址及行政區按場館匹配，沒有經緯度的場地不在地圖顯示。
