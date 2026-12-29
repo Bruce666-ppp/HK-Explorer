@@ -11,3 +11,6 @@ PASS · Live 2026-12-29 20:39:51 HKT. 749 LCSD + 216 URBTIX after input validati
 
 ## Round 04 — Connect multilingual intent patches, availability and explainable ranking
 PASS · 8/8 Node tests including scenarios A–E, production build, Chrome search against real snapshot. Sequential Mandarin prompts retained art/design and 14:00–19:00 while narrowing to HK Island and reducing HK$150 to HK$120. Rule-based mode only. The 'cheaper' preset reduces the current cap by 20%.
+
+## Round 05 — Add evidence details, interactive map, comparison and private bookmarks
+PASS · TS/build, 12/12 Node tests. Chrome opened a real event, selected a marker among 17 coordinate groups with tiles intentionally blocked and retained a bookmark after reload. FAIL · Both sample URBTIX HEAD requests (event 15995, performance 71401) returned HTTP 567. Links are sourced from the official feed. NOT RUN · Live seat inventory or booking, interactive external ticket journey. User submissions parse URL fields locally, never fetch arbitrary pages.

@@ -1,26 +1,14 @@
-import {useEffect,useRef,useState,type ReactNode} from 'react'
+import {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Compass,Bookmark,Route,Settings,Languages,Sun,Moon,SlidersHorizontal,X,ArrowRight,Search,Database} from 'lucide-react'
+import {Compass,Bookmark,Route,Settings,Languages,Sun,Moon,SlidersHorizontal,ArrowRight,Search} from 'lucide-react'
 import {asset,initial,type Dataset,type Lang,type Patch,type SearchIntent,type Tr} from './model.ts'
 import {translator} from './i18n.ts'
 import {Chips,Filters,type Props} from './Filters.tsx'
 import './style.css'
 import './results.css'
 import {interpret} from './intent.ts'
-import {search} from './search.ts'
-import {Results} from './Results.tsx'
-import {Health} from './Health.tsx'
-export function read<T,>(k:string,value:T):T{try{return JSON.parse(localStorage.getItem('hk.'+k)||'null')??value}catch{return value}}
-export function useLocal<T,>(key:string,def:T){
- const [value,set]=useState<T>(()=>read(key,def))
- useEffect(()=>{try{localStorage.setItem('hk.'+key,JSON.stringify(value))}catch{document.body.dataset.storage='error'}},[key,value])
- return [value,set] as const
-}
-export function Modal({title,close,children,drawer=false}:{title:string;close:()=>void;children:ReactNode;drawer?:boolean}){
- const ref=useRef<HTMLDialogElement>(null)
- useEffect(()=>{const d=ref.current!;d.showModal();return ()=>d.close()},[])
- return <dialog ref={ref} aria-label={title} className={drawer?'drawer':''} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}><div className="modalcontent"><div className="modalhead row between"><strong>{title}</strong><button className="icon" aria-label="Close" onClick={close}><X/></button></div>{children}</div></dialog>
-}
+import {Modal,useLocal} from './ui.tsx'
+import {Content} from './Content.tsx'
 const nav=['discover','planner','saved','settings']
 function useRoute(){
  const get=()=>Math.max(0,nav.indexOf(location.hash.slice(1)))
@@ -50,11 +38,6 @@ export function Hero({t,q,patch,stations}:Props){
 }
 const empty:Dataset={version:1,events:[],stations:[],sources:[],credit:''}
 export interface AppProps extends Props {data:Dataset;route:number;refresh:()=>void;lang:Lang}
-function Content({route,data,q,t,refresh,patch,stations}:AppProps){
- if(!route)return <Results {...{q,patch,t,stations}} rows={search(data.events,q,stations,t)}/>
- if(route===3)return <Health {...{t,data,refresh}}/>
- return <section className="surface"><h2>{t(['探索活動','我的行程','我的收藏','資料來源'][route],nav[route])}</h2><p>{data.events.length} · {q.q}</p><Database/></section>
-}
 function App(){
  const [lang,langSet]=useLocal<Lang>('lang','zh-Hant'),[dark,toggle]=useLocal('dark',false),t:Tr=translator(lang)
  const [q,set]=useState<SearchIntent>(initial),[drawer,show]=useState(false)
