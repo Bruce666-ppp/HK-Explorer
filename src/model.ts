@@ -1,0 +1,53 @@
+export type Lang='zh-Hant'|'zh-Hans'|'en'
+export type Tr=(tc:string,en?:string)=>string
+export const labels={
+ art:['藝術展','Exhibitions'],music:['音樂','Music'],show:['表演','Theatre'],film:['電影','Cinema'],workshop:['工作坊','Workshops'],museum:['博物館','Museums'],design:['設計','Design'],architecture:['建築','Architecture'],tech:['科技 / AI','Tech / AI'],walk:['城市漫遊','City walks'],outdoor:['戶外','Outdoors'],food:['美食','Food'],social:['社交','Social'],language:['語言交流','Languages'],friendly:['LGBTQ+ 友善','LGBTQ+ friendly'],other:['其他','Other']
+}
+export type Category=keyof typeof labels
+export const regions={hk:['港島','HK Island'],kl:['九龍','Kowloon'],nt:['新界','New Territories']}
+export const areas:Record<string,string[]>={
+ hk:['中西區|Central & Western','灣仔區|Wan Chai','東區|Eastern','南區|Southern'],
+ kl:['油尖旺區|Yau Tsim Mong','深水埗區|Sham Shui Po','九龍城區|Kowloon City','黃大仙區|Wong Tai Sin','觀塘區|Kwun Tong'],
+ nt:['葵青區|Kwai Tsing','荃灣區|Tsuen Wan','屯門區|Tuen Mun','元朗區|Yuen Long','北區|North','大埔區|Tai Po','沙田區|Sha Tin','西貢區|Sai Kung','離島區|Islands']}
+export const options={
+ booking:{any:['不限','Any'],no:['無需預約','No booking'],yes:['需提前預約','Booking required'],open:['已核實可預約','Verified open']},
+ sort:{match:['最匹配','Best match'],distance:['最近','Nearest'],price:['最便宜','Lowest price'],soon:['即將開始','Soonest'],easy:['免預約優先','No booking first'],trust:['來源可信度','Evidence quality']},
+ transport:{any:['不限','Any'],mtr:['港鐵','MTR'],bus:['巴士','Bus'],walk:['步行','Walk']},
+ mood:{any:['不限','Any'],quiet:['安靜','Quiet'],busy:['熱鬧','Lively']},
+ space:{any:['不限','Any'],indoor:['室內','Indoors'],outdoor:['戶外','Outdoors']},
+ language:{any:['不限','Any'],yue:['粵語','Cantonese'],zh:['普通話','Mandarin'],en:['英語','English']},
+ social:{any:['不限','Any'],low:['低','Low'],high:['高','High']}}
+export interface Point {lat:number;lng:number}
+export interface Station extends Partial<Point>{name:string;en:string;id:string;reference?:string}
+export type Flag='yes'|'no'|'unknown'
+export type Session={date:string;start:string|null;end:string|null;flex?:boolean;estimated?:boolean;url?:string}
+export interface EventData extends Partial<Point>{
+ id:string;title:string;title_en?:string;description?:string;description_en?:string;categories:Category[];organizer?:string;venue?:string;venue_en?:string;address?:string;district?:string;region?:string;
+ sessions:Session[];time_zone:'Asia/Hong_Kong';currency:'HKD';ticket_price_min?:number;ticket_price_max?:number;price_text?:string;free_status:Flag;
+ booking_required:Flag;booking_status:'open'|'closed'|'sold_out'|'waitlist'|'unknown';booking_url?:string;booking_deadline?:string;booking_evidence?:string;account?:Flag;
+ official_url?:string;source_name:string;source_url:string;fetched_at:string;verified_at?:string;confidence:number;source_type:string;last_seen_at:string;cancellation_state:string;language?:string;accessibility?:string;original_text?:string;raw_source_reference:string;category_evidence?:string;links?:string[];mood?:string;space?:string;social?:string
+}
+export interface Source {name:string;url:string;at:string;count:number;error?:string}
+export interface Dataset {version:number;events:EventData[];stations:Station[];sources:Source[];credit:string}
+export interface Slot {from:string;to:string;start:string;end:string;weekly:number[]}
+export interface SearchIntent{
+ q:string;slots:Slot[];categories:Category[];budget:number;allCosts:boolean;free:boolean;region:string;district:string;station:string;place:string;
+ booking:string;deadline:string;advance:number;noAccount:boolean;sort:string;people:number;duration:number;travel:number;walking:number;transport:string;
+ mood:string;space:string;language:string;accessible:boolean;social:string;buffer:number;weights:{time:number;cost:number;evidence:number;distance:number;interest:number}
+}
+export type Patch=Partial<SearchIntent>
+export const initial:SearchIntent={q:'',slots:[],categories:[],budget:1000,allCosts:false,free:false,region:'',district:'',station:'',place:'',booking:'any',deadline:'',advance:0,noAccount:false,sort:'match',people:1,duration:0,travel:0,walking:0,transport:'any',mood:'any',space:'any',language:'any',accessible:false,social:'any',buffer:15,weights:{time:3,cost:2,evidence:4,distance:2,interest:3}}
+export const day=(t=Date.now())=>new Date(t+28800000).toISOString().slice(0,10)
+export const shift=(d:string,n:number)=>day(Date.parse(d+'T00:00:00+08:00')+n*86400000)
+export const weekday=(d:string)=>new Date(d+'T00:00:00Z').getUTCDay()
+export function slot(d=day(),to=d,start='',end=''):Slot{return {from:d,to,start,end,weekly:[]}}
+export function preset(p:string,d=day()){
+ const sat=shift(d,(6-weekday(d))%7)
+ return p==='weekend'?slot(weekday(d)===0?d:sat,weekday(d)===0?d:shift(sat,1)):slot(shift(d,p==='tomorrow'?1:0))
+}
+export function toggle<T>(list:T[],item:T){return list.includes(item)?list.filter(x=>x!==item):[...list,item]}
+export const keys=<T extends object>(o:T)=>Object.keys(o) as (keyof T)[]
+export const pick=(t:Tr,pair:string[])=>t(pair[0],pair[1])
+export const stamp=(s?:string)=>s?new Date(Date.parse(s)+28800000).toISOString().slice(0,16).replace('T',' '):'—'
+export const fresh=(s?:string,now=Date.now())=>!!s&&now-Date.parse(s)<36*3600000&&Date.parse(s)<=now+60000
+export const asset=import.meta.env?.BASE_URL||'/HK-Explorer/'
