@@ -5,6 +5,10 @@ import {asset,initial,type Dataset,type Lang,type Patch,type SearchIntent,type T
 import {translator} from './i18n.ts'
 import {Chips,Filters,type Props} from './Filters.tsx'
 import './style.css'
+import './results.css'
+import {interpret} from './intent.ts'
+import {search} from './search.ts'
+import {Results} from './Results.tsx'
 import {Health} from './Health.tsx'
 export function read<T,>(k:string,value:T):T{try{return JSON.parse(localStorage.getItem('hk.'+k)||'null')??value}catch{return value}}
 export function useLocal<T,>(key:string,def:T){
@@ -24,17 +28,30 @@ function useRoute(){
  useEffect(()=>{const change=()=>{set(get());window.scrollTo(0,0)};window.addEventListener('hashchange',change);return ()=>window.removeEventListener('hashchange',change)},[])
  return route
 }
-export function Hero({t,patch}:Props){
+export function Hero({t,q,patch,stations}:Props){
+ const [answer,reply]=useState('')
+ function ask(value:string){
+ if(!value.trim()){patch({q:''});reply('');return}
+ if(/截止|有.*[餘余]票|[預预][約约].*[嗎吗]|報名.*嗎|官网|官網|availability/i.test(value)){reply(t('請點選活動標題，查看該場次的預約證據、截止時間及官方連結。','Open an event to check its deadline, booking evidence and official links.'));return}
+ const change=interpret(value,q,stations)
+ patch(change)
+ const needs=(change.sort==='distance'||change.travel)&&!q.station&&!change.station
+ reply(value+' · '+(needs?t('請在篩選中選擇出發站。','Select a departure station.'):change.q?t('已按關鍵字搜尋','Keyword search'):t('已更新條件，可在下方調整。','Filters updated below.')))
+ set('')
+ }
  const [text,set]=useState('')
  return <div className="hero">
  <div className="eyebrow"><span/>YOUR CITY. YOUR CURIOSITY.</div>
  <h1>{t('香港，今天想去哪裡？','Explore Hong Kong')}</h1>
- <form className="search" onSubmit={e=>{e.preventDefault();patch({q:text.trim()})}}><Search/><input aria-label={t('搜尋活動','Search events')} placeholder={t('輸入活動、地點或興趣…','Search events, venues or interests…')} value={text} onChange={e=>set(e.target.value)}/><button className="primary">{t('探索','Explore')}<ArrowRight/></button></form>
+ <form className="search" onSubmit={e=>{e.preventDefault();ask(text)}}><Search/><input aria-label={t('搜尋活動','Search events')} placeholder={t('明天下午看展，預算 150 港幣…','Tomorrow afternoon, art under HK$150…')} value={text} onChange={e=>set(e.target.value)}/><button className="primary">{t('探索','Explore')}<ArrowRight/></button></form>
+ <div className="quick"><small>{t('規則模式','Rules mode')}</small>{[t('週末免費','Weekend free'),t('港島展覽','Island exhibitions'),t('音樂演出','Live music')].map((v,i)=><button key={i} onClick={()=>ask(i===1&&v==='Island exhibitions'?'HK Island exhibitions'.replace('HK','Hong Kong'):v)}>{v}</button>)}</div>
+ {answer&&<p role="status" className="answer">{answer}</p>}
  </div>
 }
 const empty:Dataset={version:1,events:[],stations:[],sources:[],credit:''}
 export interface AppProps extends Props {data:Dataset;route:number;refresh:()=>void;lang:Lang}
-function Content({route,data,q,t,refresh}:AppProps){
+function Content({route,data,q,t,refresh,patch,stations}:AppProps){
+ if(!route)return <Results {...{q,patch,t,stations}} rows={search(data.events,q,stations,t)}/>
  if(route===3)return <Health {...{t,data,refresh}}/>
  return <section className="surface"><h2>{t(['探索活動','我的行程','我的收藏','資料來源'][route],nav[route])}</h2><p>{data.events.length} · {q.q}</p><Database/></section>
 }

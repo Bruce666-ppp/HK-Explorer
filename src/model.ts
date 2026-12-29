@@ -31,12 +31,12 @@ export interface Source {name:string;url:string;at:string;count:number;error?:st
 export interface Dataset {version:number;events:EventData[];stations:Station[];sources:Source[];credit:string}
 export interface Slot {from:string;to:string;start:string;end:string;weekly:number[]}
 export interface SearchIntent{
- q:string;slots:Slot[];categories:Category[];budget:number;allCosts:boolean;free:boolean;region:string;district:string;station:string;place:string;
+ q:string;excluded:string[];slots:Slot[];categories:Category[];budget:number;allCosts:boolean;free:boolean;region:string;district:string;station:string;place:string;
  booking:string;deadline:string;advance:number;noAccount:boolean;sort:string;people:number;duration:number;travel:number;walking:number;transport:string;
  mood:string;space:string;language:string;accessible:boolean;social:string;buffer:number;weights:{time:number;cost:number;evidence:number;distance:number;interest:number}
 }
 export type Patch=Partial<SearchIntent>
-export const initial:SearchIntent={q:'',slots:[],categories:[],budget:1000,allCosts:false,free:false,region:'',district:'',station:'',place:'',booking:'any',deadline:'',advance:0,noAccount:false,sort:'match',people:1,duration:0,travel:0,walking:0,transport:'any',mood:'any',space:'any',language:'any',accessible:false,social:'any',buffer:15,weights:{time:3,cost:2,evidence:4,distance:2,interest:3}}
+export const initial:SearchIntent={q:'',excluded:[],slots:[],categories:[],budget:1000,allCosts:false,free:false,region:'',district:'',station:'',place:'',booking:'any',deadline:'',advance:0,noAccount:false,sort:'match',people:1,duration:0,travel:0,walking:0,transport:'any',mood:'any',space:'any',language:'any',accessible:false,social:'any',buffer:15,weights:{time:3,cost:2,evidence:4,distance:2,interest:3}}
 export const day=(t=Date.now())=>new Date(t+28800000).toISOString().slice(0,10)
 export const shift=(d:string,n:number)=>day(Date.parse(d+'T00:00:00+08:00')+n*86400000)
 export const weekday=(d:string)=>new Date(d+'T00:00:00Z').getUTCDay()

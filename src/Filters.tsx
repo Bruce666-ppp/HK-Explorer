@@ -29,7 +29,7 @@ export function Filters({q,patch,t,stations}:Props){
  {check('free','只看免費活動','Free only')}{check('allCosts','包含來回交通及其他支出','Include return travel & extras')}
  <small>{q.allCosts?t('未核實交通費會分列','Unknown fares listed separately'):t('只計算活動票價','Tickets only')}</small></section>
  <section><h3><MapPin/>{t('地點與交通','Location & travel')}</h3>
- <label>{t('地區','Region')}<select value={q.region} onChange={e=>patch({region:e.target.value,district:''})}><option value="">{t('全香港','All Hong Kong')}</option>{keys(regions).map(r=><option key={r} value={r}>{pick(t,regions[r])}</option>)}</select></label>
+ <label>{t('地區','Region')}<select value={q.region} onChange={e=>patch({region:e.target.value,district:'',excluded:[]})}><option value="">{t('全香港','All Hong Kong')}</option>{keys(regions).map(r=><option key={r} value={r}>{pick(t,regions[r])}</option>)}</select></label>
  <label>{t('行政區','District')}<select value={q.district} onChange={e=>patch({district:e.target.value})}><option value="">{t('所有地區','All districts')}</option>{(areas[q.region]||Object.values(areas).flat()).map(a=><option key={a} value={a.split('|')[0]}>{pick(t,a.split('|'))}</option>)}</select></label>
  <label>{t('出發港鐵站','From MTR station')}<select value={q.station} onChange={e=>patch({station:e.target.value,place:''})}><option value="">{t('未選擇','Choose a station')}</option>{stations.map(s=><option key={s.id} value={s.id}>{t(s.name,s.en)}</option>)}</select></label>
  <label>{t('或輸入起點','Or type an origin')}<input value={q.place} onChange={e=>patch({place:e.target.value,station:''})} placeholder={t('只在本頁使用','This session only')}/></label>
@@ -56,6 +56,7 @@ export function Chips({q,patch,t,stations}:Props){
  q.slots.forEach((s,i)=>out.push([[s.from,s.from===s.to?'':'– '+s.to,s.start||s.end?(s.start||'00:00')+'–'+(s.end||'24:00'):'',s.weekly.map(w=>t('日一二三四五六'[w],['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w])).join('/')].join(' '),{slots:q.slots.filter((_,j)=>i!==j)}]))
  q.categories.forEach(c=>out.push([pick(t,labels[c]),{categories:toggle(q.categories,c)}]))
  for(const k of keys(options)) if(q[k]!==initial[k]&&k!=='sort')out.push([pick(t,(options[k] as Record<string,string[]>)[q[k]]),{[k]:initial[k]}])
+ q.excluded.forEach(c=>out.push(['− '+pick(t,regions[c as keyof typeof regions]),{excluded:toggle(q.excluded,c)}]))
  if(q.region)out.push([pick(t,regions[q.region as keyof typeof regions]),{region:''}])
  if(q.station){let s=stations.find(v=>v.id===q.station);out.push([s?t(s.name,s.en):q.station,{station:''}])}
  const values={q:q.q,district:pick(t,Object.values(areas).flat().find(a=>a.startsWith(q.district+'|'))?.split('|')||['']),place:q.place,budget:'≤ HK$'+q.budget,allCosts:t('含交通','Incl. fares'),free:t('免費','Free'),accessible:t('無障礙','Accessible'),people:q.people+t(' 人',' people'),deadline:'≤ '+q.deadline,advance:q.advance+t(' 天',' days'),noAccount:t('免註冊','No account'),buffer:t('緩衝 ','Buffer ')+q.buffer+' min',travel:t('交通 ','Travel ')+q.travel+' min',walking:q.walking+' m',duration:'≤ '+q.duration+' min'}
