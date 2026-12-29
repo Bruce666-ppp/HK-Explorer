@@ -14,3 +14,6 @@ PASS · 8/8 Node tests including scenarios A–E, production build, Chrome searc
 
 ## Round 05 — Add evidence details, interactive map, comparison and private bookmarks
 PASS · TS/build, 12/12 Node tests. Chrome opened a real event, selected a marker among 17 coordinate groups with tiles intentionally blocked and retained a bookmark after reload. FAIL · Both sample URBTIX HEAD requests (event 15995, performance 71401) returned HTTP 567. Links are sourced from the official feed. NOT RUN · Live seat inventory or booking, interactive external ticket journey. User submissions parse URL fields locally, never fetch arbitrary pages.
+
+## Round 06 — Plan session-based trips with editable transfers, costs and calendar export
+PASS · 18/18 Node tests, TypeScript and Vite build. Chrome added a real exhibition, proposed three compatible next stops, downloaded HK-Explorer.ics and restored plan after reload. ICS uses tentative UTC events and folded UTF-8 lines. NOT RUN · External routing, live transit, ticket purchases or calendar account integration. Weather feed accessed during research, browser handles unavailability.

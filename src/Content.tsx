@@ -9,6 +9,10 @@ import {toggle,fresh,type Tr} from './model.ts'
 import {download,extract,type Suggestion,availability} from './links.ts'
 import type {AppProps} from './main.tsx'
 import './workspace.css'
+import {Planner} from './Planner.tsx'
+import {createStop,key,emptyExtras,type Stop} from './plan.ts'
+import {fit} from './search.ts'
+import {Weather} from './Weather.tsx'
 
 type Saved=Record<string,{status:number;tags:string}>
 function ImportLink({t,items,put}:{t:Tr;items:Suggestion[];put:(items:Suggestion[])=>void}){
@@ -25,6 +29,7 @@ function ImportLink({t,items,put}:{t:Tr;items:Suggestion[];put:(items:Suggestion
 }
 export function Content(props:AppProps){
  const {t,route,data,q,stations,refresh}=props
+ const [plan,savePlan]=useLocal<Stop[]>('plan',[]),[extra,cost]=useLocal('extras',emptyExtras)
  const [saved,store]=useLocal<Saved>('saved',{}),[links,put]=useLocal<Suggestion[]>('links',[])
  const [compare,choose]=useState<string[]>([]),[comparing,show]=useState(false)
  const [view,change]=useState(0),[focused,focus]=useState(''),[current,open]=useState<Result>()
@@ -48,18 +53,20 @@ export function Content(props:AppProps){
  </>}/>
  }
  const active=rows.find(r=>r.e.id===focused)
- const exportData=()=>download('HK-Explorer.json',JSON.stringify({saved,links},null,2))
+ const exportData=()=>download('HK-Explorer.json',JSON.stringify({saved,links,plan,extra},null,2))
  const [sync,syncSet]=useLocal('sync',0)
  useEffect(()=>{if(!sync)return;const timer=setInterval(refresh,sync*3600000);return()=>clearInterval(timer)},[sync])
  const [asking,confirmClear]=useState(false)
  return <>
  {data.sources.some(s=>s.error||!fresh(s.at,now))&&<div role="status" className="warn">{t('來源過期或更新失敗，請核對官網。','Stale or failed source. Check official pages.')} <a href="#settings">{t('查看狀態','Status')}</a></div>}
+ {route===0&&(q.space==='outdoor'||q.categories.includes('outdoor'))&&<Weather lang={props.lang} t={t} date={q.slots[0]?.from}/>}
  {route===0&&<Results {...props} rows={view===2?[...rows].sort((a,b)=>timing(a.s,t).localeCompare(timing(b.s,t))):rows} card={card} timeline={view===2}
  view={<div className="views">{[LayoutGrid,MapIcon,Clock3].map((Icon,i)=><button key={i} title={t(['列表','地圖','時間軸'][i],['List','Map','Timeline'][i])} aria-pressed={view===i} onClick={()=>change(i)}><Icon/></button>)}</div>}
  above={view===1?<><Suspense fallback="…"><MapPanel events={rows.map(r=>r.e)} t={t} selected={focused} select={focus}/></Suspense>
  {active&&<button className="outline wide" onClick={()=>open(active)}>{title(active.e,t)} · {timing(active.s,t)}<ArrowRight/></button>}
  </>:null}/>}
- {route===1&&<div className="surface"><h2>{t('我的行程','Planner')}</h2><a href="#discover"><Plus/>{t('探索活動','Explore')}</a></div>}
+ {route===1&&<Planner {...props} {...{rows,plan,extra,cost,open,all}} store={savePlan}/>}
+
  {route===2&&<div className="stack"><div className="wrap between"><h2>{t('我的收藏','Saved')} · {Object.keys(saved).length}</h2><button className="outline" onClick={exportData}><Download/>{t('匯出資料','Export')}</button></div>
  <div className="grid">{all.filter(r=>saved[r.e.id]).map(r=><div key={r.e.id}>{card(r)}</div>)}</div>
  {Object.keys(saved).filter(id=>!all.some(r=>r.e.id===id)).map(id=><div className="notice" key={id}>{id} · {t('已過期或來源已移除','Expired or removed')} <button onClick={()=>save(id)}>{t('移除','Remove')}</button></div>)}
@@ -76,6 +83,9 @@ export function Content(props:AppProps){
  <Health t={t} data={data} refresh={refresh}/></div>}
  {!!compare.length&&<div className="compare row"><button onClick={()=>show(true)}><Columns2/>{t('比較','Compare')} {compare.length}/3</button><button onClick={()=>choose([])}>{t('清空','Clear')}</button></div>}
  {comparing&&<Modal title={t('活動比較','Compare events')} close={()=>show(false)}>{all.filter(r=>compare.includes(r.e.id)).map(({e,s})=><div key={e.id} className="notice"><h3>{title(e,t)}</h3><p>{timing(s,t)} · {venue(e,t)}</p><b>{money(e,t)}</b> · {reserve(e,t)} · {availability(e,t)}</div>)}</Modal>}
- {current&&<Details {...props} r={current} close={()=>open(undefined)} save={()=>save(current.e.id)} saved={!!saved[current.e.id]}/>}
+ {current&&<Details {...props} r={current} close={()=>open(undefined)} save={()=>save(current.e.id)} saved={!!saved[current.e.id]} actions={s=>{
+ const added=plan.some(v=>v.id===current.e.id&&key(s)===key(v))
+ return added?<a className="primary" href="#planner" onClick={()=>open(undefined)}>{t('查看行程','View plan')}<ArrowRight/></a>:<button className="primary" disabled={!fit(s,[],now)} onClick={()=>savePlan([...plan,createStop(current.e,s,q)])}><Plus/>{t('加入行程','Add to plan')}</button>
+ }}/>}
  </>
 }

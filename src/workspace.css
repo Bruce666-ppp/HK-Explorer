@@ -20,6 +20,11 @@ form.row button{min-width:max-content;margin-top:5px}
 .timeline{border-left:2px solid var(--line);padding-left:18px}.timeline>div{position:relative;margin:12px 0}.timeline>div:before{content:'';position:absolute;top:24px;left:-25px;width:12px;height:12px;background:var(--green);border-radius:50%}
 .timeline .event{padding-top:52px}.timeline .print{display:none}.timeline .badgebar{left:17px}
 .results{min-width:0}
+.plannergrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px;align-items:start}
+.leg h3{margin:12px 0 0}.leg h3 button,.planner .notice button{text-align:left}.leg .two{margin-bottom:12px}
+.planner .map{height:310px}.stack{align-content:start}
+@media(max-width:820px){.plannergrid{grid-template-columns:minmax(0,1fr)}}
+
 @media(max-width:1050px){.hero:before{background-image:linear-gradient(90deg,#def1da 22%,#def1dad6 37%,transparent 68%),url('/harbour.jpg')}}
 @media(max-width:860px){.compare{left:3%;transform:none;bottom:calc(78px + env(safe-area-inset-bottom));padding:10px 16px;font-size:13px}.stack>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){.hero:before{background-image:linear-gradient(#d6efdaed 1%,#d6efdaba 26%,transparent 66%),url('/harbour.jpg')}.stack>.grid{grid-template-columns:1fr}.stack,.detail{gap:13px}.event .print{aspect-ratio:3.5}.bar .row{gap:4px}.bar select{max-width:95px}.bar .views button{width:33px}.bar h2{font-size:17px}.count{font-size:12px;padding:2px 7px}.bar .sort svg{display:none}.bar{gap:3px}.detail h2{font-size:20px}}
