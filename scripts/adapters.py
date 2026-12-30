@@ -200,13 +200,20 @@ def lcsd(raw, urls, now):
                  booking_url=ticket(get("urlc")) or ticket(get("tagenturlc")), **price(cost))
         evidence = cost+" "+get("remarkc")
         yes = re.search("報名入場|實名登記抽籤|須預先登記|必須預約|須預先報名",evidence)
-        no = re.search("毋須登記|毋須預約|無需預約|免預約|免費入場 .?先到先得",evidence)
+        no = re.search("毋須登記|毋須預約|無需預約|免預約|免費入場 .?先到先得.?",evidence)
         if yes and not no:
             e.update(booking_required="yes",booking_evidence=yes[0])
         if no and not yes and "部分" not in evidence:
             e.update(booking_required="no",booking_evidence=no[0])
+        desc = get("descc")+" "+get("remarkc")
+        languages = {"yue":"(?:以|用)(?:廣東話|粵語)(?:主講|進行|授課|演出)", "zh":"(?:以|用)普通話(?:主講|進行|授課|演出)", "en":"(?:以|用)英語(?:主講|進行|授課|演出)"}
+        matched = [code for code,rule in languages.items() if re.search(rule,desc)]
+        if len(matched)==1:
+            e["language"]=matched[0]
         if "戶外" in title:
             e["space"]="outdoor"
+        if "室內" in title and "室內樂" not in title:
+            e["space"]="indoor"
         for d in sorted(v for v in dates.get(key,set()) if v and today-timedelta(days=1)<=v<today+timedelta(days=730) and (loc,v) not in closed):
             e["sessions"] += sessions(pre,d,get("progtimec"),"art" in e["categories"])
         if e["sessions"]:

@@ -13,3 +13,10 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
