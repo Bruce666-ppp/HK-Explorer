@@ -37,7 +37,7 @@ test('A D: Chinese time window and incremental changes', () => {
   }
   assert.deepEqual(d.categories, ['art', 'design'])
   assert.deepEqual(d.slots, a.slots)
-  assert.equal(d.region, 'hk')
+  assert.deepEqual(d.selectedDistricts, ['中西區', '灣仔區', '東區', '南區'])
   assert.equal(d.budget, 120)
   assert.equal(d.booking, 'no')
 })

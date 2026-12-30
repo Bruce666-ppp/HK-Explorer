@@ -16,5 +16,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: hk-public-data
-          path: public/data.json
+          path: public/*.json
           retention-days: 3

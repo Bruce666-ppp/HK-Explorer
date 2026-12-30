@@ -44,6 +44,8 @@ export default function MapPanel({ events, t, selected, select }: Props) {
         point = L.latLng(e.lat!, e.lng!)
       bounds.extend(point)
       const mk = L.marker(point, {
+        zIndexOffset: list[0] === valid[0] ? 10000 : 0,
+        riseOnHover: true,
         title: (e.venue || e.title) + ' · ' + list.length,
         icon: L.divIcon({
           className: 'mapdot',

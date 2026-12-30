@@ -6,18 +6,17 @@ from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, build_opener, Request
 
-from adapters import lcsd, urbtix, stations, ticket
+from adapters import stations, ticket, official
+from discovery import ENDPOINTS
+from feeds import FEEDS, collect, limited, write_json
 
 HK = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public/data.json"
 BASE = "https://www.lcsd.gov.hk/datagovhk/event/"
-CREDIT = "© HKSAR Government, LCSD, Transport Department, MTR Corporation and relevant organisations. Source: DATA.GOV.HK. Data rights belong to their respective owners."
-SOURCES = [("LCSD", lcsd, ["events","venues","dates","closed","directory"]),("URBTIX", urbtix, ["urb"]),("MTR + TD",stations, ["stations","stops"])]
-
-
+CREDIT = "© HKSAR Government, LCSD, Transport Department, MTR Corporation, DPO, HKSTP, CSTB, HKPL and listed providers. Open data via DATA.GOV.HK. Data rights belong to their respective owners."
 def endpoints(today):
-    return dict(directory="https://www.lcsd.gov.hk/datagovhk/venue/venue.json",events=BASE+"events.xml",venues=BASE+"venues.xml",dates=BASE+"eventDates.xml",
+    return dict(**ENDPOINTS,directory="https://www.lcsd.gov.hk/datagovhk/venue/venue.json",events=BASE+"events.xml",venues=BASE+"venues.xml",dates=BASE+"eventDates.xml",
                 closed=BASE+"holiday.xml",urb="https://fs-open-1304240968.cos.ap-hongkong.myqcloud.com/prod/gprd/URBTIX_eventBatch_"+today.replace("-","")+".xml",
                 stations="https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv",
                 stops="https://static.data.gov.hk/td/pt-headway-tc/stops.txt")
@@ -41,7 +40,7 @@ def clean(d):
     return {k:v for k,v in d.items() if v is not None and v!=""}
 
 
-def combine(rows):
+def combine(rows, health=None):
     """Coalesce shared event links, or identical title/venue/session signatures."""
     result, byid, signatures, places = [], {}, {}, {}
     for event in rows:
@@ -57,12 +56,28 @@ def combine(rows):
         signature=(name,loc,ss[0]["date"],ss[0]["start"])
         url=(e.get("booking_url") or "").rstrip("/")
         prev=byid.get((url,loc)) if url else None
+        # Match overlapping library ranges even if the LCSD subset ends earlier.
+        if e["source_name"]=="HKPL":
+            prev=next((r for r in result if r["source_name"]=="LCSD"
+                       and r.get("venue")==loc and re.sub(r"[\s–―—-]","",r["title"])==re.sub(r"[\s–―—-]","",e["title"])
+                       and {v["date"] for v in r["sessions"]}.intersection(v["date"] for v in ss)),None)
         if not prev and signature[1] and signature[3]:
             prev=signatures.get(signature)
         if prev and prev.get("booking_url") and url and prev["booking_url"].rstrip("/")!=url:
             prev=None
         if prev and prev["source_name"]!=e["source_name"]:
-            prev["links"]=[e["source_url"]]
+            if prev.get("data_freshness")=="recent" and e.get("data_freshness")=="stale":
+                if health:
+                    health[e["source_name"]]["duplicates"]+=1
+                continue
+            if health:
+                health[e["source_name"]]["duplicates"]+=1
+            prev.setdefault("links",[]).append(e["source_url"])
+            prev.setdefault("also_from",[]).append(e["source_name"])
+            if e.get("official_url") and not prev.get("official_url"):
+                prev["official_url"]=e["official_url"]
+            if e.get("data_freshness")=="stale":
+                prev["data_freshness"]="stale"
             prev["raw_source_reference"]+=" + "+e["id"]
             prev["booking_url"]=url or prev.get("booking_url")
             # URBTIX supplies booking links, never seats. Do not erase LCSD end times.
@@ -92,6 +107,8 @@ def validate(payload):
     if not events or payload["version"]!=1:
         raise ValueError("empty or invalid data")
     for e in events:
+        if not official(e["source_url"]) or (e.get("official_url") and not official(e["official_url"])):
+            raise ValueError("invalid source")
         if not e["id"] or e["id"] in ids or not e["title"] or not e["sessions"] or not e["categories"]:
             raise ValueError("invalid event "+e["id"])
         ids.add(e["id"])
@@ -112,34 +129,27 @@ def validate(payload):
                 raise ValueError("unexpected session link")
 
 
-def build(previous, get=fetch, now=None):
+def build(previous, get=fetch, now=None, cache=None):
     now=now or datetime.now(HK).isoformat(timespec="seconds")
     urls=endpoints(now[:10])
     data={"version":1,"events":[],"sources":[],"stations":[],"credit":CREDIT}
-    failed=False
-    for name,parser,keys in SOURCES:
-        try:
-            raw={key:get(urls[key]) for key in keys}
-            rows=parser(raw,urls,now)
-            if not rows:
-                raise ValueError("no valid entries")
-            if parser is stations:
-                data["stations"]=rows
-            else:
-                data["events"].extend(rows)
-            info=dict(name=name,url=urls[keys[0]],at=now,count=len(rows))
-        except Exception as err:
-            failed=True
-            info=next((dict(s) for s in previous.get("sources",[]) if s["name"]==name),dict(name=name,url=urls[keys[0]],at="",count=0))
-            info["error"]=type(err).__name__
-            print(name, type(err).__name__, str(err)[:125])
+    if cache:
+        cache.mkdir(parents=True,exist_ok=True)
+    read=limited(get) if get is fetch else get
+    for feed in FEEDS:
+        info,rows=collect(feed,urls,read,now,previous,cache,validate)
         data["sources"].append(info)
-    if failed and previous.get("events"):
-        # A consistent last-known snapshot prevents mixing cancelled and current sessions.
-        errors={s["name"]:s["error"] for s in data["sources"] if "error" in s}
-        data={**previous,"sources":[{**s,"error":errors.get(s["name"],"Refresh deferred")} for s in previous["sources"]]}
+        if feed.parser is stations:
+            data["stations"]=rows
+        else:
+            data["events"].extend(rows)
+    failed=not any(s["status"]=="ok" and s["id"]!="rail" for s in data["sources"])
+    if failed and previous.get("events") and not cache:
+        # A cold public snapshot is already merged. Never merge it a second time.
+        from feeds import active
+        data["events"]=[{**e,"data_freshness":"stale"} for e in active(previous["events"],now)]
     else:
-        data["events"]=combine(data["events"])
+        data["events"]=combine(data["events"],{s["name"]:s for s in data["sources"]})
     validate(data)
     return data,failed
 
@@ -155,15 +165,12 @@ def main():
         validate(old)
         print("Snapshot valid",len(old["events"]))
         return
-    data,failed=build(old)
+    data,failed=build(old,cache=ROOT/'.cache'/'feeds' if file==OUTPUT else None)
     print(data["sources"])
     print(len(data["events"]),"events",sum(len(e["sessions"]) for e in data["events"]),"sessions")
-    tmp=file.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-    tmp.replace(file)
+    write_json(file.with_name("source-health.json"),data["sources"])
+    write_json(file,data)
     if failed:
-        raise SystemExit(1)
-
-
+        print("::warning::All remote activity feeds failed. Check source-health.json.")
 if __name__=="__main__":
     main()

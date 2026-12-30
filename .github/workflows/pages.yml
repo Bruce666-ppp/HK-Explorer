@@ -24,6 +24,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      - uses: actions/cache@v4
+        if: github.event_name != 'push'
+        with:
+          path: .cache/feeds
+          key: hk-feeds-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hk-feeds-v2-
       - name: Refresh the open data on scheduled and manual releases
         if: github.event_name != 'push'
         run: python scripts/refresh.py

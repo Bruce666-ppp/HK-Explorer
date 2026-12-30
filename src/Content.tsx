@@ -279,7 +279,9 @@ export function Content(props: AppProps) {
   const [asking, confirmClear] = useState(false)
   return (
     <>
-      {data.sources.some((s) => s.error || !fresh(s.at, now)) && (
+      {data.sources.some(
+        (s) => s.error || (s.count > 0 && !fresh(s.at, now)),
+      ) && (
         <div role="status" className="warn">
           {t(
             '來源過期或更新失敗，請核對官網。',

@@ -11,16 +11,23 @@ export const labels = {
   architecture: ['建築', 'Architecture'],
   tech: ['科技 / AI', 'Tech / AI'],
   walk: ['城市漫遊', 'City walks'],
-  outdoor: ['戶外', 'Outdoors'],
-  food: ['美食', 'Food'],
-  social: ['社交', 'Social'],
-  language: ['語言交流', 'Languages'],
+  outdoor: ['戶外與自然', 'Outdoor & nature'],
+  food: ['美食與生活', 'Food & lifestyle'],
+  social: ['社交與聯誼', 'Social & networking'],
+  language: ['語言交流', 'Language exchange'],
   friendly: ['LGBTQ+ 友善', 'LGBTQ+ friendly'],
+  heritage: ['文化與歷史', 'Culture & heritage'],
+  startup: ['創業', 'Entrepreneurship'],
+  lgbtq: ['LGBTQ+ 活動', 'LGBTQ+ events'],
+  market: ['市集與快閃', 'Markets & pop-ups'],
+  sports: ['運動與健康', 'Sports & wellness'],
+  festival: ['節慶', 'Festivals'],
+  family: ['親子', 'Family'],
   other: ['其他', 'Other'],
 }
 export type Category = keyof typeof labels
 export const regions = {
-  hk: ['港島', 'HK Island'],
+  hk: ['香港島', 'Hong Kong Island'],
   kl: ['九龍', 'Kowloon'],
   nt: ['新界', 'New Territories'],
 }
@@ -50,6 +57,11 @@ export const areas: Record<string, string[]> = {
     '離島區|Islands',
   ],
 }
+export const districtKeys = (region?: string) =>
+  (region ? areas[region] : Object.values(areas).flat()).map(
+    (a) => a.split('|')[0],
+  )
+export const districts = districtKeys()
 export const options = {
   booking: {
     any: ['不限', 'Any'],
@@ -70,6 +82,9 @@ export const options = {
     mtr: ['港鐵', 'MTR'],
     bus: ['巴士', 'Bus'],
     walk: ['步行', 'Walk'],
+    ferry: ['渡輪', 'Ferry'],
+    tram: ['電車', 'Tram'],
+    minibus: ['小巴', 'Minibus'],
   },
   mood: {
     any: ['不限', 'Any'],
@@ -79,7 +94,7 @@ export const options = {
   space: {
     any: ['不限', 'Any'],
     indoor: ['室內', 'Indoors'],
-    outdoor: ['戶外', 'Outdoors'],
+    outdoor: ['戶外與自然', 'Outdoor & nature'],
   },
   language: {
     any: ['不限', 'Any'],
@@ -134,7 +149,8 @@ export interface EventData extends Partial<Point> {
   price_text?: string
   free_status: Flag
   booking_required: Flag
-  booking_status: 'open' | 'closed' | 'sold_out' | 'waitlist' | 'unknown'
+  booking_status:
+    'open' | 'closed' | 'sold_out' | 'waitlist' | 'not_open' | 'unknown'
   booking_url?: string
   booking_deadline?: string
   booking_evidence?: string
@@ -144,6 +160,12 @@ export interface EventData extends Partial<Point> {
   source_url: string
   fetched_at: string
   verified_at?: string
+  source_id?: string
+  also_from?: string[]
+  last_verified_at?: string
+  verification_status?:
+    'official' | 'cross_verified' | 'third_party' | 'unverified'
+  data_freshness?: 'recent' | 'stale'
   confidence: number
   source_type: string
   last_seen_at: string
@@ -164,6 +186,10 @@ export interface Source {
   at: string
   count: number
   error?: string
+  attempt?: string
+  method?: string
+  duplicates?: number
+  stale?: boolean
 }
 export interface Dataset {
   version: number
@@ -181,14 +207,12 @@ export interface Slot {
 }
 export interface SearchIntent {
   q: string
-  excluded: string[]
+  selectedDistricts: string[]
   slots: Slot[]
   categories: Category[]
   budget: number
   allCosts: boolean
   free: boolean
-  region: string
-  district: string
   station: string
   place: string
   booking: string
@@ -200,7 +224,7 @@ export interface SearchIntent {
   duration: number
   travel: number
   walking: number
-  transport: string
+  transport: (keyof typeof options.transport)[]
   mood: string
   space: string
   language: string
@@ -218,14 +242,12 @@ export interface SearchIntent {
 export type Patch = Partial<SearchIntent>
 export const initial: SearchIntent = {
   q: '',
-  excluded: [],
+  selectedDistricts: districts,
   slots: [],
   categories: [],
   budget: 1000,
   allCosts: false,
   free: false,
-  region: '',
-  district: '',
   station: '',
   place: '',
   booking: 'any',
@@ -237,7 +259,7 @@ export const initial: SearchIntent = {
   duration: 0,
   travel: 0,
   walking: 0,
-  transport: 'any',
+  transport: [],
   mood: 'any',
   space: 'any',
   language: 'any',

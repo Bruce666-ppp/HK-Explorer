@@ -1,3 +1,4 @@
+import { geography } from './geography.ts'
 import {
   day,
   keys,
@@ -5,7 +6,6 @@ import {
   shift,
   slot,
   weekday,
-  areas,
   initial,
   type Slot,
   type Station,
@@ -27,7 +27,14 @@ const patterns: Partial<Record<Category, RegExp>> = {
   walk: /漫[遊游]|city walk/i,
   museum: /博物[館馆]|museum/i,
   food: /美食|food/i,
-  friendly: /LGBTQ?|彩虹友善/i,
+  friendly: /LGBTQ?\+?[- ]?(友善|friendly)/i,
+  lgbtq: /LGBTQ?\+?(?![Q+]|[- ]?(友善|friendly))|同志影展|酷兒/i,
+  festival: /節慶|节庆|festival/i,
+  sports: /運動|运动|健身|sports|wellness/i,
+  market: /市集|快閃|快闪|markets?|pop.up/i,
+  startup: /創業|创业|start.up|startup|entrepreneur/i,
+  family: /親子|亲子|小朋友|family/i,
+  heritage: /文化遺產|文化遗产|歷史|历史|heritage/i,
   social: /社交|[聚集][會会]|social/i,
   language: /[語语]言交流|language exchange/i,
 }
@@ -137,39 +144,8 @@ export function interpret(
     )
   )
     p.booking = 'any'
-  if (/全港|全香港|all hong kong/i.test(a)) {
-    p.region = ''
-    p.district = ''
-    p.excluded = []
-  }
-  for (const [r, pat] of [
-    ['kl', /九[龍龙]|kowloon/i],
-    ['hk', /港[島岛]|hong kong island/i],
-    ['nt', /新界|new territories/i],
-  ] as const) {
-    if (!pat.test(a)) continue
-    if (
-      new RegExp('(?:不要|排除|avoid |no )(' + pat.source + ')', 'i').test(a)
-    ) {
-      p.excluded = [...new Set([...(p.excluded || q.excluded), r])]
-      if (q.region === r) {
-        p.region = ''
-        p.district = ''
-      }
-    } else {
-      p.region = r
-      p.excluded = (p.excluded || q.excluded).filter((x) => x !== r)
-      if (r !== q.region) p.district = ''
-    }
-  }
-  for (const [region, rows] of Object.entries(areas))
-    for (const row of rows) {
-      const name = row.split('|')[0]
-      if (a.includes(name) || a.includes(name.replace('區', '区'))) {
-        p.region = region
-        p.district = name
-      }
-    }
+  const selected = geography(a, q.selectedDistricts)
+  if (selected) p.selectedDistricts = selected
   for (const s of stations)
     if (
       a.includes(s.name + '站') ||
@@ -178,9 +154,17 @@ export function interpret(
       p.station = s.id
       p.place = ''
     }
-  if (/港[鐵铁]|mtr/i.test(a)) p.transport = 'mtr'
-  if (/巴士|bus\b/i.test(a)) p.transport = 'bus'
-  if (/步行|walk only/i.test(a)) p.transport = 'walk'
+  const modes = {
+    mtr: /港[鐵铁]|mtr/i,
+    bus: /巴士|\bbus\b/i,
+    walk: /步行|行路|\bwalk(?:ing)?\b/i,
+    ferry: /渡[輪轮]|ferry/i,
+    tram: /[電电][車车]|叮叮|tram/i,
+    minibus: /小巴|minibus/i,
+  }
+  const matches = keys(modes).filter((k) => modes[k].test(a))
+  if (matches.length) p.transport = matches
+  if (/交通不限|不限交通|any (mode|transport)/i.test(a)) p.transport = []
   if (/無障礙|无障碍|accessible/i.test(a)) p.accessible = true
   if (/安[靜静]|避免[擁拥][擠挤]|quiet/i.test(a)) p.mood = 'quiet'
   if (/室[內内]|indoor/i.test(a)) p.space = 'indoor'
@@ -193,7 +177,9 @@ export function interpret(
     const n =
       Number(dur[1]) || '零一二三四五六'.indexOf(dur[1].replace(/[兩两]/, '二'))
     if (n > 0)
-      p.duration = Math.min(1440, n * (/分|min/i.test(dur[2]) ? 1 : 60))
+      if (/單程|单程|交通|[車车]程|travel|commute|one.way/i.test(a))
+        p.travel = Math.min(720, n * (/分|min/i.test(dur[2]) ? 1 : 60))
+      else p.duration = Math.min(1440, n * (/分|min/i.test(dur[2]) ? 1 : 60))
   }
   const people = a.match(/(\d+)\s*(?:人|people)/)
   if (people) p.people = Math.min(100, Math.max(1, +people[1]))

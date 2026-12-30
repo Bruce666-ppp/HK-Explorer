@@ -6,6 +6,14 @@ Your City. Your Curiosity. Discover cultural events in Hong Kong, compare eviden
 
 ![HK Explorer discovery page](docs/screenshots/discover.png)
 
+## V0.2 review build
+
+The link above points to production. Review this branch locally with Node 24, `npm ci --ignore-scripts`, `npm run build` and `node scripts/serve.mjs`. Open [the local preview](http://127.0.0.1:4177/HK-Explorer/). [Changes, evidence and limitations](docs/v0.2/CHANGELOG.md) · [Screenshots and tests](docs/v0.2/TEST_REPORT.md).
+
+Six automatic feeds (LCSD, URBTIX, DPO, HKSTP, CSTB and HKPL) are supplemented by dated HKDC, PMQ, Encompass HK and Meetup listings. Multilingual rules match multiple subjects using titles, source codes and specific phrases. Cards distinguish source provenance, freshness, registration requirements and unknown inventory. See Settings for refresh history.
+
+Toggle regions or individual districts across all 18. Clear halts results. Select several modes, search the 97-station snapshot and choose a one-way time preference. Trip times remain unknown. Manual origins stay on the page. Discovery uses local data and offers external directories for scarce results. Future work includes source renewal and licensed transit routing.
+
 ## Explore
 
 1. Use the calendar or write “tomorrow 14:00–19:00, art, HK$150” in the search box. Continue with “Hong Kong Island, cheaper, no booking”. Edit any chip. “Cheaper” lowers the current cap by 20%.
@@ -37,7 +45,7 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Windows uses installed Chrome by default. CI can set `HK_CHROME=1` to use Chrome. A failed refresh keeps the last coherent snapshot and reports an error. A record can contain dates with no known time. The feed is neither a seat inventory nor a guarantee of opening hours. Weather only appears on outdoor searches when available. Local rules work without AI. Optional Ollama explanations are restricted to loopback. See [privacy and operation](SECURITY.md) and [costs](docs/COSTS.md).
+Windows uses installed Chrome by default. CI can set `HK_CHROME=1` to use Chrome. A failed feed retains eligible cached entries with a stale flag. Other feeds can still refresh. A record can contain dates with no known time. The feed is neither a seat inventory nor a guarantee of opening hours. Weather only appears on outdoor searches when available. Local rules work without AI. Optional Ollama explanations are restricted to loopback. See [privacy and operation](SECURITY.md) and [costs](docs/COSTS.md).
 
 ## Release
 

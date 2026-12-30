@@ -1,5 +1,6 @@
 """Strict parsers for the two public cultural feeds. No network or browser dependencies."""
 import csv
+from topics import classify
 import io
 import json
 import re
@@ -65,7 +66,7 @@ DISTRICTS = [
     ("nt", "北", "北區|上水|粉嶺|沙頭角"),
     ("nt", "大埔", "大埔"),
     ("nt", "西貢", "西貢|將軍澳|調景嶺|香港單車館"),
-    ("nt", "離島", "大澳|梅窩|南丫島|東涌|坪洲|長洲"),
+    ("nt", "離島", "亞洲國際博覽館|大澳|梅窩|南丫島|東涌|坪洲|長洲"),
 ]
 
 
@@ -82,28 +83,8 @@ def point(lat, lng):
     return {}
 
 
-def category(title, code, venue):
-    rules = {
-        "art": r"展覽|畫展|巡迴展|展板|藝術展|作品展|攝影展|Exhibition|inc4sc4$",
-        "design": r"設計|design\b", "architecture": r"建築|architecture",
-        "tech": r"科技|人工智能|機械人|\bAI\b|編程|數碼科技",
-        "workshop": r"工作坊|研習班|課程|培訓班|講座|workshop|inc4sc14$",
-        "film": r"放映|電影|Film|Omnimax|inc4sc5$",
-        "music": r"音樂|演唱會|交響|合唱|管弦|鋼琴|Music|Concert|inc4sc(?:1|9)$",
-        "show": r"舞劇|戲劇|粵劇|歌劇|話劇|演出|舞蹈|Theatre|Opera|Dance|Multi-Arts|inc4sc[2367]$",
-        "outdoor": "戶外|露天|outdoor", "walk": "城市漫遊|導賞團|city walk",
-        "food": "美食|烹飪|cooking", "social": "社交聚會|交流會|meetup",
-        "language": "語言交流|language exchange",
-        "friendly": r"LGBTQ\+?[- ]?(?:友善|friendly)",
-    }
-    tags = [key for key, regex in rules.items() if re.search(regex, title + " " + code, re.I)]
-    if "博物館" in venue or "博物館" in title:
-        tags.append("museum")
-    return tags or ["other"]
-
-
 def common(key, title, en, venue, venue_en, code, source, url, now):
-    cats = category(title, code, venue)
+    cats = classify(dict(title=title,title_en=en,category_evidence=code,venue=venue))
     return dict(id=key, title=title, title_en=en, venue=venue, venue_en=venue_en,
                 categories=cats, category_evidence=code, time_zone="Asia/Hong_Kong",
                 currency="HKD", sessions=[], free_status="unknown", booking_required="unknown",
