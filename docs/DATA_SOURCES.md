@@ -15,3 +15,8 @@
 [康文署場地目錄](https://www.lcsd.gov.hk/datagovhk/venue/venue.json) 以場地名稱匹配地址、開放時間原文與特別安排。[港鐵](https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv) 提供車站清單。[運輸署](https://static.data.gov.hk/td/pt-headway-tc/stops.txt) 同名公共交通站點為距離參考點，以 TD stop_id 追溯。無匹配時保留站名供外部地圖規劃。
 
 LCSD 按節目編號、售票網按節目連結識別。同場地共用專屬售票連結，或節目名稱、場館及首場相同才跨源合併。名稱不同的場次可能保留。confidence 為資料完整度分數，並非真實性概率。fetched_at 是下載批次起點，verified_at 僅用於額外核實，無此欄即未另核。官方票務連結取自批次白名單欄位。LCSD 地址及行政區按場館匹配，沒有經緯度的場地不在地圖顯示。
+
+## 發佈快照
+2026-12-30 09:55 HKT。已接入康文署節目、日期、場地、休館表、場地名冊，[城市售票網當日批次](https://fs-open-1304240968.cos.ap-hongkong.myqcloud.com/prod/gprd/URBTIX_eventBatch_20261230.xml)，港鐵與運輸署站點。721 筆康文署及 216 筆城市售票網活動經保守去重後共 910 筆，含 5,131 個場次或日期，639 筆有座標，192 筆有免費證據，97 個港鐵站。不保證每個日期均有確切開放時間。預約要求、提前截止、售罄、候補與即時餘額未能查明時保持未知。
+
+[香港天文台](https://www.hko.gov.hk/en/weatherAPI/doc/files/HKO_Open_Data_API_Documentation.pdf) 九天預報只在戶外選擇時查詢。顯示對應日期及更新時間，超過一天或沒有對應預報時明示未能取得。

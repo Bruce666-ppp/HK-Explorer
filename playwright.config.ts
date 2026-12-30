@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4323/HK-Explorer/',
-    ...(!process.env.CI && process.platform === 'win32'
+    ...(process.env.HK_CHROME==='1'||(!process.env.CI && process.platform === 'win32')
       ? { channel: 'chrome' }
       : {}),
     serviceWorkers: 'block',
