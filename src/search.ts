@@ -1,5 +1,6 @@
 import {
   day,
+  districts,
   fresh,
   shift,
   weekday,
@@ -84,9 +85,8 @@ export function search(
   for (const e of events) {
     if (
       ['cancelled', 'postponed'].includes(e.cancellation_state) ||
-      (q.region && q.region !== e.region) ||
-      (q.district && q.district !== e.district) ||
-      q.excluded.includes(e.region || '')
+      (q.selectedDistricts.length !== districts.length &&
+        (!e.district || !q.selectedDistricts.includes(e.district)))
     )
       continue
     if (
@@ -152,15 +152,21 @@ export function search(
     if (q.accessible && !e.accessibility)
       checks.push(t('無障礙', 'Accessibility'))
     const meters = distance(from, e)
-    if (q.travel) checks.push(t('交通時間', 'Travel time'))
+    if (q.travel)
+      soft.push(t('車程未知，保留結果', 'Travel time unknown, result retained'))
     if (q.walking) {
-      if (q.transport === 'walk' && meters !== undefined && meters > q.walking)
+      if (
+        q.transport.length === 1 &&
+        q.transport[0] === 'walk' &&
+        meters !== undefined &&
+        meters > q.walking
+      )
         continue
       checks.push(t('實際步程', 'Walking route'))
     }
     if (q.station && meters !== undefined)
       why.push(t('有距離參考', 'Distance available'))
-    if (q.transport !== 'any') soft.push(t('交通方式待確認', 'Mode unverified'))
+    if (q.transport.length) soft.push(t('交通方式待確認', 'Mode unverified'))
     for (const k of ['language', 'space', 'social', 'mood'] as const)
       if (q[k] !== 'any') {
         const v = t(
@@ -189,15 +195,24 @@ export function search(
     )
       checks.push(t('完整時間', 'Full timing'))
     if (!s.start) checks.push(t('開放時間', 'Hours'))
+    if (q.selectedDistricts.length !== districts.length)
+      why.push(t('位於所選行政區', 'Selected district'))
     if (q.slots.length) why.push(t('日期符合', 'Date fits'))
     if (q.categories.length) why.push(t('興趣符合', 'Interest match'))
     if (e.confidence >= 80) why.push(t('資料較完整', 'More complete record'))
-    if (!fresh(e.fetched_at, now)) checks.push(t('來源過期', 'Stale source'))
+    if (e.data_freshness === 'stale' || !fresh(e.fetched_at, now))
+      checks.push(t('來源過期', 'Stale source'))
     const w = q.weights
     const rank =
       w.time / (1 + Math.max(0, start - now) / 604800000) +
       w.cost * (cost === undefined ? 0 : 1 - cost / Math.max(1, q.budget)) +
-      (w.evidence * e.confidence) / 100 +
+      w.evidence *
+        (e.confidence / 100 +
+          (e.verification_status === 'third_party' ? -0.12 : 0) +
+          (e.data_freshness === 'stale' || !fresh(e.fetched_at, now)
+            ? -0.35
+            : 0) +
+          (status(e, now) === 'open' ? 0.1 : 0)) +
       w.distance * (meters === undefined ? 0 : 1 / (1 + meters / 2000)) +
       w.interest *
         (q.categories.filter((c) => e.categories.includes(c)).length +
@@ -226,11 +241,27 @@ export function search(
             : q.sort === 'easy'
               ? Number(r.e.booking_required !== 'no')
               : -r.rank
-  return out.sort(
+  out.sort(
     (a, b) =>
       Number(!!a.checks.length) - Number(!!b.checks.length) ||
       value(a) - value(b) ||
       b.rank - a.rank ||
       a.e.id.localeCompare(b.e.id),
   )
+  // Interleave the best record from each provider, within each evidence band.
+  if (q.sort !== 'match') return out
+  return [false, true].flatMap((pending) => {
+    const seen = new Set<string>(),
+      lead: Result[] = [],
+      rest: Result[] = []
+    for (const r of out) {
+      if (Boolean(r.checks.length) !== pending) continue
+      if (seen.has(r.e.source_name)) rest.push(r)
+      else {
+        seen.add(r.e.source_name)
+        lead.push(r)
+      }
+    }
+    return [...lead, ...rest]
+  })
 }

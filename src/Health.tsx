@@ -40,7 +40,13 @@ export function Health({
               ? t('資料過期', 'Stale')
               : t('近期更新', 'Recent')}
           <br />
-          {t('上次成功', 'Last success')} {stamp(s.at)} HKT
+          {s.method === 'manual'
+            ? t('人工核對', 'Manual review')
+            : t('上次成功', 'Last success')}{' '}
+          {stamp(s.at)} HKT
+          <br />
+          {t('最近處理', 'Last processed')} {stamp(s.attempt)} ·{' '}
+          {t('合併', 'Merged')} {s.duplicates ?? 0}
         </section>
       ))}
       <p>
@@ -55,6 +61,15 @@ export function Health({
           'Distance uses a nearby same-name public transport stop as a reference, not a platform or walking route.',
         )}
       </p>
+      <a
+        className="link"
+        target="_blank"
+        rel="noreferrer"
+        href="./source-health.json"
+      >
+        {t('來源報告', 'Source report')} JSON ↗
+      </a>{' '}
+      ·{' '}
       <a
         className="link"
         target="_blank"

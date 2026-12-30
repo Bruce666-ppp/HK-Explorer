@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, type ReactNode } from 'react'
+import { evidence } from './discovery.ts'
 import { Bookmark, Copy, ExternalLink, MapPin } from 'lucide-react'
 import { Modal } from './ui.tsx'
 import { money, reserve, timing, title, venue } from './Results.tsx'
@@ -79,7 +80,7 @@ export function Details({
     [
       t('分類依據', 'Category basis'),
       [
-        t('官方標題、場館及分類', 'Source title, venue & code'),
+        t('標題、描述、來源與分類', 'Title, description, source & code'),
         e.category_evidence,
       ].join(' · '),
     ],
@@ -88,12 +89,13 @@ export function Details({
       t('最近抓取', 'Last fetched'),
       stamp(e.fetched_at) +
         ' HKT · ' +
-        (fresh(e.fetched_at) ? t('近期', 'Recent') : t('過期', 'Stale')),
+        (fresh(e.fetched_at) && e.data_freshness !== 'stale'
+          ? t('近期', 'Recent')
+          : t('過期', 'Stale')),
     ],
-    [
-      t('另行核實', 'Independently verified'),
-      e.verified_at ? stamp(e.verified_at) : unknown,
-    ],
+    [t('來源狀態', 'Source status'), evidence(e, t)],
+    [t('最近核對原頁', 'Source page checked'), stamp(e.last_verified_at)],
+    [t('票務核實', 'Availability checked'), stamp(e.verified_at)],
   ]
   return (
     <Modal title={t('活動詳情', 'Event details')} close={close}>
@@ -104,7 +106,9 @@ export function Details({
               {pick(t, labels[c])}
             </span>
           ))}
-          <small>{e.source_name}</small>
+          <small>
+            {e.source_name} · {evidence(e, t)}
+          </small>
         </div>
         <h2>{title(e, t)}</h2>
         <p>
@@ -259,14 +263,15 @@ export function Details({
         </dl>
         <div className="wrap">
           {[e.source_url, ...(e.links || []), e.venue_source].map(
-            (url) =>
+            (url, index) =>
               url && (
                 <External key={url} url={url}>
                   {url === e.venue_source
                     ? t('場地目錄', 'Directory')
-                    : url.includes('URBTIX')
-                      ? 'URBTIX'
-                      : 'LCSD'}
+                    : index === 0
+                      ? e.source_name
+                      : e.also_from?.[index - 1] ||
+                        t('其他來源', 'Other source')}
                 </External>
               ),
           )}

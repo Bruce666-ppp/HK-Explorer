@@ -1,3 +1,5 @@
+import { evidence, portals, discovery } from './discovery.ts'
+import { availability, safeUrl, verifiedLink } from './links.ts'
 import { useState, useEffect, type ReactNode } from 'react'
 import { ArrowDownUp, CalendarDays, MapPin, ExternalLink } from 'lucide-react'
 import {
@@ -15,7 +17,8 @@ import {
 import type { Props } from './Filters.tsx'
 import type { Result } from './search.ts'
 import { Print } from './Print.tsx'
-export const title = (e: EventData, t: Tr) => t(e.title, e.title_en)
+export const title = (e: EventData, t: Tr) =>
+  t('原文', 'en') === 'en' && e.title_en ? e.title_en : e.title
 export const venue = (e: EventData, t: Tr) =>
   t(e.venue || '地點未核實', e.venue_en || e.venue || 'Venue unverified')
 export function timing(s: Session, t: Tr) {
@@ -106,14 +109,31 @@ export function Card({
           {t('待核實', 'Check')} · {checks.join('、')}
         </small>
       )}
+      <small className="evidence">
+        {evidence(e, t)} · {availability(e, t)}
+      </small>
       <div className="by">
         <a href={e.source_url} target="_blank" rel="noreferrer">
           {e.source_name}
-          {e.links ? ' + URBTIX' : ''}
+          {e.also_from?.map((n) => ' + ' + n)}
           <ExternalLink />
         </a>{' '}
         · {stamp(e.fetched_at)}{' '}
-        {fresh(e.fetched_at) ? '' : t('已過期', 'Stale')}
+        {fresh(e.fetched_at) && e.data_freshness !== 'stale'
+          ? ''
+          : t('已過期', 'Stale')}
+        <div className="wrap">
+          {safeUrl(e.official_url) && (
+            <a href={e.official_url} target="_blank" rel="noreferrer">
+              {t('官方頁面', 'Official page')} ↗
+            </a>
+          )}
+          {verifiedLink(s.url || e.booking_url) && (
+            <a href={s.url || e.booking_url} target="_blank" rel="noreferrer">
+              {t('官方票務', 'Ticketing')} ↗
+            </a>
+          )}
+        </div>
       </div>
       {actions}
     </article>
@@ -185,7 +205,38 @@ export function Results({
           {stations.find((s) => s.id === q.station)?.reference || '—'}
         </small>
       )}
-      {!verified.length && (
+      {!q.selectedDistricts.length ? (
+        <p className="notice" role="alert">
+          {t('請先選擇地區或行政區', 'Select a region or district first')}
+        </p>
+      ) : (
+        rows.length < 5 && (
+          <div className="notice">
+            <strong>
+              {t('本地資料庫覆蓋有限', 'Limited database coverage')}
+            </strong>
+            <p>
+              {t(
+                '可放寬日期、地區或預算。',
+                'Try a wider date range, area or budget.',
+              )}{' '}
+              {!discovery.live &&
+                t(
+                  '即時搜尋尚未連接，以下連結會開啟外部平台。',
+                  'Live discovery is offline. These links open external platforms.',
+                )}
+            </p>
+            <div className="wrap">
+              {portals(q.categories, t).map(([name, url]) => (
+                <a key={url} target="_blank" rel="noreferrer" href={url}>
+                  {name} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      )}
+      {!verified.length && !!q.selectedDistricts.length && (
         <div className="surface">
           <h3>{t('沒有完全符合的活動', 'No exact matches')}</h3>
           <p>

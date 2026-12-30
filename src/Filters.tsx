@@ -1,3 +1,4 @@
+import { Location } from './Location.tsx'
 import {
   Plus,
   SlidersHorizontal,
@@ -11,7 +12,9 @@ import {
   RotateCcw,
 } from 'lucide-react'
 import {
-  areas,
+  districts,
+  regions,
+  districtKeys,
   day,
   initial,
   keys,
@@ -19,7 +22,6 @@ import {
   options,
   pick,
   preset,
-  regions,
   shift,
   slot,
   toggle,
@@ -292,59 +294,7 @@ export function Filters({ q, patch, t, stations }: Props) {
           <MapPin />
           {t('地點與交通', 'Location & travel')}
         </h3>
-        <label>
-          {t('地區', 'Region')}
-          <select
-            value={q.region}
-            onChange={(e) =>
-              patch({ region: e.target.value, district: '', excluded: [] })
-            }
-          >
-            <option value="">{t('全香港', 'All Hong Kong')}</option>
-            {keys(regions).map((r) => (
-              <option key={r} value={r}>
-                {pick(t, regions[r])}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t('行政區', 'District')}
-          <select
-            value={q.district}
-            onChange={(e) => patch({ district: e.target.value })}
-          >
-            <option value="">{t('所有地區', 'All districts')}</option>
-            {(areas[q.region] || Object.values(areas).flat()).map((a) => (
-              <option key={a} value={a.split('|')[0]}>
-                {pick(t, a.split('|'))}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t('出發港鐵站', 'From MTR station')}
-          <select
-            value={q.station}
-            onChange={(e) => patch({ station: e.target.value, place: '' })}
-          >
-            <option value="">{t('未選擇', 'Choose a station')}</option>
-            {stations.map((s) => (
-              <option key={s.id} value={s.id}>
-                {t(s.name, s.en)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t('或輸入起點', 'Or type an origin')}
-          <input
-            value={q.place}
-            onChange={(e) => patch({ place: e.target.value, station: '' })}
-            placeholder={t('只在本頁使用', 'This session only')}
-          />
-        </label>
-        {select('transport', '偏好交通', 'Preferred mode')}
+        <Location {...{ q, patch, t, stations }} />
       </section>
       <section>
         <h3>
@@ -379,7 +329,6 @@ export function Filters({ q, patch, t, stations }: Props) {
           {num('people', '同行人數（包括自己）', 'Group size', 100, 1)}
           {num('duration', '最長活動時間（分鐘）', 'Max duration (min)', 1440)}
           {num('buffer', '場次間緩衝（分鐘）', 'Buffer (min)', 240)}
-          {num('travel', '最長交通時間（分鐘）', 'Max travel (min)', 720)}
           {num('walking', '最長步程（米）', 'Max walk (m)', 50000)}
           {select('mood', '氣氛', 'Crowd preference')}
           {select('space', '環境', 'Setting')}
@@ -444,35 +393,35 @@ export function Chips({ q, patch, t, stations }: Props) {
     out.push([pick(t, labels[c]), { categories: toggle(q.categories, c) }]),
   )
   for (const k of keys(options))
-    if (q[k] !== initial[k] && k !== 'sort')
+    if (k !== 'transport' && q[k] !== initial[k] && k !== 'sort')
       out.push([
         pick(t, (options[k] as Record<string, string[]>)[q[k]]),
         { [k]: initial[k] },
       ])
-  q.excluded.forEach((c) =>
+  for (const mode of q.transport)
     out.push([
-      '− ' + pick(t, regions[c as keyof typeof regions]),
-      { excluded: toggle(q.excluded, c) },
-    ]),
-  )
-  if (q.region)
-    out.push([
-      pick(t, regions[q.region as keyof typeof regions]),
-      { region: '' },
+      pick(t, options.transport[mode]),
+      { transport: toggle(q.transport, mode) },
     ])
+  if (q.selectedDistricts.length !== districts.length) {
+    const full = keys(regions).filter((k) =>
+      districtKeys(k).every((x) => q.selectedDistricts.includes(x)),
+    )
+    const names = full.map((k) => pick(t, regions[k]))
+    out.push([
+      [
+        ...names,
+        q.selectedDistricts.length + t(' 個行政區', ' districts'),
+      ].join(' · '),
+      { selectedDistricts: districts },
+    ])
+  }
   if (q.station) {
     let s = stations.find((v) => v.id === q.station)
     out.push([s ? t(s.name, s.en) : q.station, { station: '' }])
   }
   const values = {
     q: q.q,
-    district: pick(
-      t,
-      Object.values(areas)
-        .flat()
-        .find((a) => a.startsWith(q.district + '|'))
-        ?.split('|') || [''],
-    ),
     place: q.place,
     budget: '≤ HK$' + q.budget,
     allCosts: t('含交通', 'Incl. fares'),

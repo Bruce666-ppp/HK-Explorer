@@ -1,0 +1,155 @@
+{
+  "HKDC": [
+    {
+      "id": "dx-1384",
+      "title": "廢料即資源",
+      "en": "Waste Is Our Resource",
+      "url": "https://www.hkdesigncentre.org/en/whats-on/Waste_Is_Our_Resource/1384",
+      "venue": "深水埗通州街280號 DX 設計館 3樓時尚焦點",
+      "venue_en": "3/F Fashion Spotlight, DX design hub, Sham Shui Po",
+      "organizer": "Hong Kong Design Centre",
+      "first": "2026-11-19",
+      "last": "2027-03-29",
+      "free": true,
+      "topic": "Design exhibition",
+      "registration": "By registration",
+      "closed": 1,
+      "exceptions": [
+        "2027-02-09"
+      ],
+      "start": "11:00",
+      "end": "19:00",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    },
+    {
+      "id": "dx-1385",
+      "title": "DXGRAVITY 設計引力 — 交流・連動大灣區",
+      "en": "DXGRAVITY – Design Networks GBA",
+      "url": "https://www.hkdesigncentre.org/en/whats-on/DXGRAVITY/1385",
+      "venue": "深水埗通州街280號 DX 設計館 1樓展覽廳",
+      "venue_en": "1/F Gallery, DX design hub, Sham Shui Po",
+      "organizer": "Hong Kong Design Centre",
+      "first": "2026-11-19",
+      "last": "2027-03-29",
+      "free": true,
+      "topic": "Design exhibition",
+      "closed": 1,
+      "exceptions": [
+        "2027-02-09"
+      ],
+      "start": "11:00",
+      "end": "19:00",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    },
+    {
+      "id": "dx-1386",
+      "title": "吃喝 ‧ 玩樂∶「吃在當下」",
+      "en": "Food & Drinks · Fun & Games: Savour The Moment",
+      "url": "https://www.hkdesigncentre.org/en/whats-on/Food_Drinks/1386",
+      "venue": "深水埗通州街280號 DX 設計館 1樓體驗館",
+      "venue_en": "1/F The Box, DX design hub, Sham Shui Po",
+      "organizer": "Hong Kong Design Centre",
+      "first": "2026-11-19",
+      "last": "2027-03-29",
+      "free": true,
+      "topic": "Design exhibition",
+      "closed": 1,
+      "exceptions": [
+        "2027-02-09"
+      ],
+      "start": "11:00",
+      "end": "19:00",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    },
+    {
+      "id": "dx-1388",
+      "title": "冬日市集：以設計傳遞愛意",
+      "en": "Winter Market: Designed for Giving",
+      "url": "https://www.hkdesigncentre.org/en/whats-on/Winter_Market/1388",
+      "venue": "深水埗通州街280號 DX 設計館 地下快閃館",
+      "venue_en": "G/F Fashion-Pop, DX design hub, Sham Shui Po",
+      "organizer": "Hong Kong Design Centre",
+      "first": "2026-11-19",
+      "last": "2027-01-18",
+      "free": true,
+      "topic": "Design market",
+      "start": "09:00",
+      "end": "19:00",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    },
+    {
+      "id": "dx-1389",
+      "title": "吃喝 ‧ 玩樂∶「樂在當下」",
+      "en": "Food & Drinks · Fun & Games: Play the Moment",
+      "url": "https://www.hkdesigncentre.org/en/whats-on/Fun_Games/1389",
+      "venue": "深水埗通州街280號 DX 設計館 2樓設計博物館",
+      "venue_en": "2/F Design Museum, DX design hub, Sham Shui Po",
+      "organizer": "Hong Kong Design Centre",
+      "first": "2026-11-19",
+      "last": "2027-03-29",
+      "free": true,
+      "topic": "Design exhibition",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    }
+  ],
+  "PMQ": [
+    {
+      "id": "pmq-types-relive",
+      "title": "[Letterpress International 2026] Types Relive: A Contemporary Letterpress Art Print Exhibition",
+      "organizer": "Print Art Contemporary",
+      "venue": "SG03-07, G/F, Block A, PMQ, 35 Aberdeen Street, Central",
+      "district": "中西區",
+      "region": "hk",
+      "first": "2026-11-27",
+      "last": "2027-01-10",
+      "start": "13:00",
+      "end": "19:00",
+      "closed": 0,
+      "free": true,
+      "url": "https://www.pmq.org.hk/event/letterpress-international-2026-types-relive-a-contemporary-letterpress-art-print-exhibition/?lang=en",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    }
+  ],
+  "Encompass": [
+    {
+      "id": "encompass-info-2027",
+      "title": "Encompass HK LGBTQ+ Mentoring Programme 2027 — Info Session",
+      "organizer": "Encompass HK",
+      "venue": "Online",
+      "online": true,
+      "first": "2027-01-04",
+      "start": "21:00",
+      "end": "21:30",
+      "url": "https://encompasshk.com/lgbtq-mentoring-2027/",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    }
+  ],
+  "Meetup": [
+    {
+      "id": "meetup-vhjtbvykccbqb",
+      "title": "Language exchange",
+      "organizer": "Hong Kong Old and New in Town Language Exchange",
+      "venue": "AXA Tower, Landmark East, 100 How Ming St, Kwun Tong",
+      "district": "觀塘區",
+      "region": "kl",
+      "first": "2027-01-12",
+      "start": "19:30",
+      "end": "21:30",
+      "url": "https://www.meetup.com/hong-kong-old-and-new-in-town-language-exchange/events/vhjtbvykccbqb/?eventOrigin=group_upcoming_events",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    },
+    {
+      "id": "meetup-317799378",
+      "title": "Central Cultural Exchange & Social Drinking Night",
+      "organizer": "Language Exchange & Outdoor activities",
+      "venue": "Central Market, Central",
+      "district": "中西區",
+      "region": "hk",
+      "first": "2027-01-01",
+      "start": "19:30",
+      "end": "22:00",
+      "url": "https://www.meetup.com/hong-kong-girls-and-guys-having-fun-meetup-group/events/317799378/?eventOrigin=group_upcoming_events",
+      "reviewed": "2026-12-30T15:16:00+08:00"
+    }
+  ]
+}

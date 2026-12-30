@@ -50,8 +50,9 @@ class Pipeline(unittest.TestCase):
         validate(old)
         def fail(url):
             raise OSError("test outage")
-        stale,failed=build(old,fail)
+        stale,failed=build(old,fail,old["sources"][0]["at"])
         self.assertTrue(failed)
         self.assertEqual(stale["sources"][0]["at"],old["sources"][0]["at"])
         self.assertTrue(stale["sources"][0]["error"])
-        self.assertEqual(stale["events"],old["events"])
+        self.assertEqual({x["id"] for x in stale["events"]},{x["id"] for x in old["events"]})
+        self.assertTrue(all(x["data_freshness"]=="stale" for x in stale["events"] if x["source_id"]=="lc"))

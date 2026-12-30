@@ -14,6 +14,7 @@ export function availability(e: EventData, t: Tr, now = Date.now()) {
     open: t('已核實開放', 'Verified open'),
     closed: t('已截止', 'Closed'),
     sold_out: t('已售罄', 'Sold out'),
+    not_open: t('尚未開放登記', 'Registration not open'),
     waitlist: t('候補', 'Waitlist'),
   }[status(e, now)]
 }
@@ -59,9 +60,11 @@ export function bookingReply(
   return note + ' · ' + stamp(deadline) + ' · ' + availability(e, t, now)
 }
 export const locationOf = (e: EventData) =>
-  e.lat && e.lng
-    ? e.lat + ',' + e.lng
-    : e.address || (e.venue && e.venue + ' Hong Kong')
+  e.space === 'online'
+    ? undefined
+    : e.lat && e.lng
+      ? e.lat + ',' + e.lng
+      : e.address || (e.venue && e.venue + ' Hong Kong')
 export function routeLink(
   e: EventData,
   q: SearchIntent,
@@ -71,13 +74,16 @@ export function routeLink(
   const dest = locationOf(e)
   if (!dest) return
   const s = stations.find((x) => x.id === q.station)
-  const origin = from
-    ? locationOf(from)
-    : q.place || (s ? s.name + '港鐵站 Hong Kong' : '')
+  const origin = from ? locationOf(from) : s ? s.name + '港鐵站 Hong Kong' : ''
   const search = new URLSearchParams({ api: '1', destination: dest })
   if (origin) search.set('origin', origin)
-  if (q.transport !== 'any')
-    search.set('travelmode', q.transport === 'walk' ? 'walking' : 'transit')
+  if (q.transport.length)
+    search.set(
+      'travelmode',
+      q.transport.length === 1 && q.transport[0] === 'walk'
+        ? 'walking'
+        : 'transit',
+    )
   return 'https://www.google.com/maps/dir/?' + search
 }
 export function download(

@@ -620,3 +620,51 @@ footer p {
     font-size: 19px;
   }
 }
+
+.location .pill,
+.location .link,
+.location summary {
+  min-height: 44px;
+  font-size: 14px;
+}
+.location .pill[aria-pressed='true'] {
+  color: white;
+  background: #086248;
+  border-color: #086248;
+}
+.location .pill[aria-pressed='mixed'] {
+  background: var(--tint);
+  color: var(--green);
+  border: 1px dashed var(--green);
+  font-weight: 700;
+}
+.location .area {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.location h4,
+.location details {
+  margin: 15px 0 7px;
+}
+.location small,
+.location label {
+  display: block;
+  margin-top: 10px;
+}
+.location .wrap {
+  gap: 7px;
+}
+.location .pill {
+  padding: 7px 12px;
+}
+.event .by a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+}
+.evidence {
+  display: block;
+  margin-top: 7px;
+  line-height: 1.6;
+}
