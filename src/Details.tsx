@@ -1,5 +1,7 @@
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { evidence } from './discovery.ts'
+import { exhibit, visits } from './lifecycle.ts'
+import { Period } from './Period.tsx'
 import { Bookmark, Copy, ExternalLink, MapPin } from 'lucide-react'
 import { Modal } from './ui.tsx'
 import { money, reserve, timing, title, venue } from './Results.tsx'
@@ -50,11 +52,21 @@ export function Details({
 }) {
   const { e } = r
   const [expanded, expand] = useState(false)
-  const [sel, choose] = useState(e.sessions.indexOf(r.s)),
+  const sessions = exhibit(e)
+    ? [...new Set(e.sessions.map((v) => v.date))].flatMap((d) => visits(e, d))
+    : [...e.sessions]
+  for (const item of r.matches) {
+    const index = sessions.findIndex(
+      (v) => v.date === item.date && v.start === item.start,
+    )
+    if (index < 0) sessions.push(item)
+    else sessions[index] = item
+  }
+  const [sel, choose] = useState(sessions.indexOf(r.s)),
     [reply, answer] = useState(''),
     [copied, copy] = useState(''),
     [question, ask] = useState('')
-  const s = e.sessions[sel] || r.s
+  const s = sessions[sel] || r.s
   const book = verifiedLink(s.url) || verifiedLink(e.booking_url),
     unknown = t('未核實', 'Unverified')
   const info = [
@@ -111,6 +123,7 @@ export function Details({
           </small>
         </div>
         <h2>{title(e, t)}</h2>
+        <Period e={e} s={s} t={t} detail />
         <p>
           <MapPin /> {venue(e, t)}
         </p>
@@ -126,7 +139,7 @@ export function Details({
               answer('')
             }}
           >
-            {e.sessions.map((v, i) => (
+            {sessions.map((v, i) => (
               <option key={i} value={i}>
                 {r.matches.includes(v) ? '✓ ' : ''}
                 {timing(v, t)}
@@ -171,7 +184,12 @@ export function Details({
               )}
             </p>
           )}
-          {e.price_text && <p>{t(e.price_text)}</p>}
+          {e.price_text &&
+            !(
+              exhibit(e) &&
+              e.price_text.startsWith('HK$') &&
+              e.ticket_price_min == null
+            ) && <p>{t(e.price_text)}</p>}
           {e.booking_evidence && (
             <p>
               {t('原文', 'Evidence')} · {t(e.booking_evidence)}

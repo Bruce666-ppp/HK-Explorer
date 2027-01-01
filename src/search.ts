@@ -11,6 +11,7 @@ import {
   type SearchIntent,
   type Tr,
 } from './model.ts'
+import { allowed, candidates, exhibit } from './lifecycle.ts'
 export const epoch = (d: string, h = '00:00') =>
   Date.parse(d + 'T' + h + ':00+08:00')
 export function bounds(s: Session) {
@@ -26,6 +27,8 @@ export function bounds(s: Session) {
 export function fit(s: Session, slots: Slot[], now: number) {
   const { start, end } = bounds(s)
   if (s.flex || !s.start ? end <= now : start < now) return false
+  const deadline = s.lastEntry ? epoch(s.date, s.lastEntry) : Infinity
+  if (now > deadline) return false
   if (!slots.length) return true
   for (const w of slots) {
     for (const d of [s.date, shift(s.date, -1)]) {
@@ -40,7 +43,11 @@ export function fit(s: Session, slots: Slot[], now: number) {
         ? epoch(w.end <= (w.start || '00:00') ? shift(d, 1) : d, w.end)
         : epoch(shift(d, 1))
       if (!s.start || s.flex) {
-        if (Math.max(start, lo, now) < Math.min(end, hi)) return true
+        if (
+          Math.max(start, lo, now) <= deadline &&
+          Math.max(start, lo, now) < Math.min(end, hi)
+        )
+          return true
       } else if (start >= lo && start < hi && end <= hi) return true
     }
   }
@@ -82,7 +89,9 @@ export function search(
 ) {
   const from = stations.find((x) => x.id === q.station)
   const out: Result[] = []
+  const today = day(now)
   for (const e of events) {
+    if (!allowed(e, q, today)) continue
     if (
       ['cancelled', 'postponed'].includes(e.cancellation_state) ||
       (q.selectedDistricts.length !== districts.length &&
@@ -179,7 +188,7 @@ export function search(
             v + (e[k] ? t('不符', ' mismatch') : t('未核實', ' unknown')),
           )
       }
-    const matches = e.sessions.filter((s) => {
+    const matches = candidates(e, q, today).filter((s) => {
       if (!fit(s, q.slots, now)) return false
       const { start, end } = bounds(s)
       return (
@@ -187,6 +196,12 @@ export function search(
       )
     })
     if (!matches.length) continue
+    if (exhibit(e)) {
+      if (!e.exhibition_end_date && e.event_type !== 'permanent')
+        checks.push(t('結束日期未公布', 'End date unannounced'))
+      if (e.date_conflicts?.length)
+        checks.push(t('展期資料有差異', 'Conflicting dates'))
+    }
     const s = matches[0],
       { start } = bounds(s)
     if (
@@ -230,20 +245,30 @@ export function search(
     })
   }
   const value = (r: Result) =>
-    q.sort === 'price'
-      ? (r.e.ticket_price_min ?? Infinity)
-      : q.sort === 'distance'
-        ? (r.meters ?? Infinity)
-        : q.sort === 'soon'
-          ? bounds(r.s).start
-          : q.sort === 'trust'
-            ? -r.e.confidence
-            : q.sort === 'easy'
-              ? Number(r.e.booking_required !== 'no')
-              : -r.rank
+    q.sort === 'closing'
+      ? r.e.exhibition_end_date
+        ? Date.parse(r.e.exhibition_end_date)
+        : Infinity
+      : q.sort === 'newest'
+        ? r.e.exhibition_start_date && r.e.exhibition_start_date <= today
+          ? -Date.parse(r.e.exhibition_start_date)
+          : Infinity
+        : q.sort === 'price'
+          ? (r.e.ticket_price_min ?? Infinity)
+          : q.sort === 'distance'
+            ? (r.meters ?? Infinity)
+            : q.sort === 'soon'
+              ? bounds(r.s).start
+              : q.sort === 'trust'
+                ? -r.e.confidence
+                : q.sort === 'easy'
+                  ? Number(r.e.booking_required !== 'no')
+                  : -r.rank
   out.sort(
     (a, b) =>
-      Number(!!a.checks.length) - Number(!!b.checks.length) ||
+      (['closing', 'newest'].includes(q.sort)
+        ? 0
+        : Number(!!a.checks.length) - Number(!!b.checks.length)) ||
       value(a) - value(b) ||
       b.rank - a.rank ||
       a.e.id.localeCompare(b.e.id),

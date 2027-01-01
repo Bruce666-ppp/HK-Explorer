@@ -9,6 +9,7 @@ from pathlib import Path
 from adapters import lcsd, urbtix, stations, xml
 from discovery import digital, park, mega, library, editorial
 from topics import classify
+from lifecycle import infer_type
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,17 @@ FEEDS = (
     Feed("pmq","PMQ",editorial,(),"manual","https://www.pmq.org.hk/"),
     Feed("encompass","Encompass",editorial,(),"manual","https://encompasshk.com/lgbtq-mentoring-2027/"),
     Feed("meetup","Meetup",editorial,(),"manual","https://www.meetup.com/"),
+    Feed("mplus","M+",editorial,(),"manual","https://www.mplus.org.hk/en/press/mplus-presents-lin-tianmiao-and-wang-gongxin-here-and-there/"),
+    Feed("hkpm","HKPM",editorial,(),"manual","https://www.hkpm.org.hk/en/about/press-release/hong-kong-palace-museum-new-special-exhibition-gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads-opens-11-december-2026?login="),
+    Feed("fringe","Fringe Club",editorial,(),"manual","https://www.hkfringeclub.com/en/whatson/2826-%E9%87%91%E5%AD%90%E3%80%81%E6%B2%99%E5%AD%90%E5%92%8C%E5%9C%9F%E3%80%90%E8%97%9D%E7%A9%97%E7%AF%8027%E3%80%91.html"),
+    Feed("hkac","Hong Kong Arts Centre",editorial,(),"manual","https://www.hkac.org.hk/en/calendar_detail/?u=msGDLDKMe-0"),
+    Feed("hkmoa","HKMoA",editorial,(),"manual","https://hk.art.museum/en/web/ma/exhibitions-and-events/tandun-visual-sound.html"),
+    Feed("spm","Hong Kong Space Museum",editorial,(),"manual","https://hk.space.museum/en/web/spm/exhibitions/special-exhibitions/alat.html"),
+    Feed("mh","Hong Kong Museum of History",editorial,(),"manual","https://hk.history.museum/en/web/mh/exhibition/The-Kowloon-Canton-Railway-Centenary-Archive-Exhibition.html"),
+    Feed("scm","Hong Kong Science Museum",editorial,(),"manual","https://hk.science.museum/en/web/scm/exhibition/ocean2026.html"),
+    Feed("hkdi","HKDI",editorial,(),"manual","https://hkdi.edu.hk/en/news/news-detail.php?news_id=932&news_type=hkdi_news&page=1"),
+    Feed("polyu","PolyU Design",editorial,(),"manual","https://www.polyu.edu.hk/sd/news-and-events/events/2026/10/31-transform-shredded-money-exhibition/"),
+    Feed("ust","HKUST Library",editorial,(),"manual","https://calendar.hkust.edu.hk/events/northlandia-making-solo-exhibition-michelle-fung"),
 )
 
 
@@ -85,6 +97,7 @@ def annotate(e,feed,now,failed):
     e.update(source_id=feed.id,categories=classify(e),
              verification_status="third_party" if e["source_type"]=="third_party" else "official",
              data_freshness="stale" if failed or not recent else "recent")
+    infer_type(e)
     return e
 
 
@@ -139,10 +152,15 @@ def collect(feed,urls,get,now,previous,cache,validate):
                     rows,info["at"]=saved["rows"],saved["at"]
             except (ValueError,KeyError,TypeError,OSError):
                 print(feed.name,"cache invalid")
+        if feed.id=="lib":
+            from lifecycle import restore_library
+            for row in rows:
+                restore_library(row)
         if not rail:
             rows = [annotate(e,feed,now,True) for e in active(rows,now)]
         info["status"]="fallback" if rows else "unavailable"
     info["stale"]=bool(info.get("error") or not info["at"] or
                        datetime.fromisoformat(now)-datetime.fromisoformat(info["at"])>=timedelta(hours=36))
     info["count"]=len(rows)
+    info["periods"]=sum(bool(e.get("exhibition_start_date") and e.get("exhibition_end_date")) for e in rows)
     return info,rows

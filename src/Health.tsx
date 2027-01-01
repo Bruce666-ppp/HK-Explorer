@@ -33,7 +33,8 @@ export function Health({
           <a href={s.url} target="_blank" rel="noreferrer">
             {s.name} ↗
           </a>{' '}
-          · {s.count} {t('筆', 'records')} ·{' '}
+          · {s.count} {t('筆', 'records')} · {s.periods ?? 0}{' '}
+          {t('完整展期', 'dated exhibitions')} ·{' '}
           {s.error
             ? t('抓取失敗', 'Fetch failed') + ' ' + s.error
             : !fresh(s.at)

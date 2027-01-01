@@ -16,6 +16,8 @@ import {
 } from './model.ts'
 import type { Props } from './Filters.tsx'
 import type { Result } from './search.ts'
+import { exhibit } from './lifecycle.ts'
+import { Period } from './Period.tsx'
 import { Print } from './Print.tsx'
 export const title = (e: EventData, t: Tr) =>
   t('原文', 'en') === 'en' && e.title_en ? e.title_en : e.title
@@ -35,6 +37,18 @@ export function timing(s: Session, t: Tr) {
   )
 }
 export function money(e: EventData, t: Tr) {
+  if (
+    exhibit(e) &&
+    e.price_text &&
+    e.price_text.startsWith('HK$') &&
+    e.ticket_price_min == null
+  ) {
+    return e.price_text
+      .replace('concessions apply', t('另有優惠', 'concessions apply'))
+      .replace('adult', t('成人', 'adult'))
+      .replace('concession', t('優惠', 'concession'))
+      .replace('Wed', t('週三', 'Wed'))
+  }
   const a = e.ticket_price_min,
     b = e.ticket_price_max
   return e.free_status === 'yes'
@@ -82,6 +96,7 @@ export function Card({
           title(e, t)
         )}
       </h3>
+      <Period e={e} s={s} t={t} />
       <p>
         <CalendarDays />
         {timing(s, t)}
@@ -159,8 +174,9 @@ export function Results({
 }: Listing) {
   const [limit, set] = useState(12)
   useEffect(() => set(12), [q])
-  const verified = rows.filter((r) => !r.checks.length),
-    pending = rows.filter((r) => r.checks.length)
+  const chronological = ['closing', 'newest'].includes(q.sort)
+  const verified = chronological ? rows : rows.filter((r) => !r.checks.length),
+    pending = chronological ? [] : rows.filter((r) => r.checks.length)
   return (
     <>
       <div className="bar wrap between">

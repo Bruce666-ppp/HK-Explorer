@@ -225,6 +225,14 @@ export function Filters({ q, patch, t, stations }: Props) {
           <Tags />
           {t('活動類型', 'Interests')}
         </h3>
+        <details className="period-filters">
+          <summary>
+            {t('活動與展期', 'Event & exhibition dates')}
+            <ChevronDown />
+          </summary>
+          {select('kind', '活動時間類型', 'Event type')}
+          {select('phase', '展覽狀態', 'Exhibition status')}
+        </details>
         <div className="wrap">{cats.slice(0, 7)}</div>
         <details
           open={

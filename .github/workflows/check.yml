@@ -22,3 +22,12 @@ jobs:
         run: |
           if command -v google-chrome >/dev/null; then export HK_CHROME=1; else npx playwright install --with-deps chromium; fi
           npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/feature/v0.3-expanded-discovery'
+        with:
+          name: HK-Explorer-v03-preview
+          path: |
+            dist/
+            scripts/serve.mjs
+            Start HK Explorer.cmd
+          retention-days: 30

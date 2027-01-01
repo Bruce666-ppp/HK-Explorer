@@ -63,6 +63,21 @@ export const districtKeys = (region?: string) =>
   )
 export const districts = districtKeys()
 export const options = {
+  kind: {
+    any: ['全部活動', 'All events'],
+    single_session: ['單次活動', 'Single events'],
+    multi_session: ['多場活動', 'Multiple sessions'],
+    ongoing_exhibition: ['長期展覽', 'Long-running exhibitions'],
+    recurring: ['週期活動', 'Recurring events'],
+    permanent: ['常設展覽', 'Permanent exhibitions'],
+  },
+  phase: {
+    any: ['不限', 'Any'],
+    current: ['正在展出', 'On view'],
+    upcoming: ['即將開展', 'Upcoming'],
+    week: ['7 天內閉展', 'Closing within 7 days'],
+    month: ['30 天內閉展', 'Closing within 30 days'],
+  },
   booking: {
     any: ['不限', 'Any'],
     no: ['無需預約', 'No booking'],
@@ -70,6 +85,8 @@ export const options = {
     open: ['已核實可預約', 'Verified open'],
   },
   sort: {
+    closing: ['即將閉展優先', 'Closing first'],
+    newest: ['最近開展優先', 'Recently opened'],
     match: ['最匹配', 'Best match'],
     distance: ['最近', 'Nearest'],
     price: ['最便宜', 'Lowest price'],
@@ -120,10 +137,35 @@ export type Session = {
   start: string | null
   end: string | null
   flex?: boolean
+  lastEntry?: string
   estimated?: boolean
   url?: string
 }
+export type Windows = [string, string][]
 export interface EventData extends Partial<Point> {
+  event_type?:
+    | 'single_session'
+    | 'multi_session'
+    | 'ongoing_exhibition'
+    | 'recurring'
+    | 'permanent'
+    | 'unknown'
+  exhibition_start_date?: string
+  exhibition_end_date?: string
+  opening_hours?: Record<string, Windows>
+  weekly_closed_days?: number[]
+  special_closure_dates?: string[]
+  special_opening_hours?: Record<string, Windows>
+  last_admission_time?: string
+  last_admission_minutes?: number
+  date_precision?: string
+  date_source_url?: string
+  date_verified_at?: string
+  date_evidence?: string
+  listed_days_only?: boolean
+  hours_until?: string
+  hours_source_url?: string
+  date_conflicts?: unknown[]
   id: string
   title: string
   title_en?: string
@@ -188,6 +230,7 @@ export interface Source {
   error?: string
   attempt?: string
   method?: string
+  periods?: number
   duplicates?: number
   stale?: boolean
 }
@@ -220,6 +263,8 @@ export interface SearchIntent {
   advance: number
   noAccount: boolean
   sort: string
+  kind: string
+  phase: string
   people: number
   duration: number
   travel: number
@@ -255,6 +300,8 @@ export const initial: SearchIntent = {
   advance: 0,
   noAccount: false,
   sort: 'match',
+  kind: 'any',
+  phase: 'any',
   people: 1,
   duration: 0,
   travel: 0,

@@ -668,3 +668,28 @@ footer p {
   margin-top: 7px;
   line-height: 1.6;
 }
+
+.period {
+  background: var(--tint);
+  color: var(--green);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.period strong,
+.period small {
+  display: block;
+  color: inherit;
+}
+.period strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.period a {
+  text-decoration: underline;
+}
+.period-filters {
+  margin-bottom: 14px;
+}

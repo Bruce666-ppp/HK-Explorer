@@ -151,5 +151,1771 @@
       "url": "https://www.meetup.com/hong-kong-girls-and-guys-having-fun-meetup-group/events/317799378/?eventOrigin=group_upcoming_events",
       "reviewed": "2026-12-30T15:16:00+08:00"
     }
+  ],
+  "M+": [
+    {
+      "id": "mplus-here-there",
+      "title": "Lin Tianmiao and Wang Gongxin: Here and There",
+      "url": "https://www.mplus.org.hk/en/press/mplus-presents-lin-tianmiao-and-wang-gongxin-here-and-there/",
+      "venue": "M+, Pao and Watari Galleries",
+      "organizer": "M+",
+      "first": "2026-12-04",
+      "last": "2027-05-09",
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "price_text": "HK$190 adult / HK$100 concession",
+      "rules": {
+        "hours_source_url": "https://www.mplus.org.hk/en/plan-your-visit/special-opening-hours/",
+        "weekly_closed_days": [
+          1
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "4": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "22:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "22:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-01-03": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-01-02": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06"
+        ],
+        "hours_until": "2027-12-31",
+        "last_admission_minutes": 30
+      }
+    },
+    {
+      "id": "mplus-shanshui",
+      "title": "Shanshui: Echoes and Signals",
+      "url": "https://www.mplus.org.hk/en/exhibitions/shanshui-echoes-and-signals/",
+      "venue": "M+, South Galleries, L2",
+      "organizer": "M+",
+      "first": "2024-02-03",
+      "last": null,
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:50:00+08:00",
+      "rules": {
+        "hours_source_url": "https://www.mplus.org.hk/en/plan-your-visit/special-opening-hours/",
+        "weekly_closed_days": [
+          1
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "4": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "22:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "22:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2027-01-03": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-01-02": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06"
+        ],
+        "hours_until": "2027-12-31",
+        "last_admission_minutes": 30
+      }
+    }
+  ],
+  "HKPM": [
+    {
+      "id": "hkpm-silk-roads",
+      "title": "Cultural Exchange and Buddhist Art along the Silk Roads",
+      "url": "https://www.hkpm.org.hk/en/about/press-release/hong-kong-palace-museum-new-special-exhibition-gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads-opens-11-december-2026?login=",
+      "venue": "Hong Kong Palace Museum, Gallery 8",
+      "organizer": "HKPM",
+      "first": "2026-12-11",
+      "last": "2027-05-05",
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "price_text": "HK$150 adult / HK$75 concession",
+      "rules": {
+        "hours_source_url": "https://www.hkpm.org.hk/en/visit/ticket/",
+        "weekly_closed_days": [
+          2
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "1": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "4": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "20:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "hours_until": "2027-12-31"
+      }
+    }
+  ],
+  "Fringe Club": [
+    {
+      "id": "fringe-2826",
+      "title": "Goldy, Sandy, Dusty 〖Fringe Fest 27〗",
+      "url": "https://hkfringeclub.com/en/whatson/2826-%E9%87%91%E5%AD%90%E3%80%81%E6%B2%99%E5%AD%90%E5%92%8C%E5%9C%9F%E3%80%90%E8%97%9D%E7%A9%97%E7%AF%8027%E3%80%91.html",
+      "venue": "Fringe Club, Anita Chan Lai-ling Gallery",
+      "organizer": "Fringe Club",
+      "first": "2027-01-04",
+      "last": "2027-01-10",
+      "district": "中西區",
+      "region": "hk",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "free": true,
+      "rules": {}
+    }
+  ],
+  "Hong Kong Arts Centre": [
+    {
+      "id": "hkac-luis",
+      "title": "Luis Chan Studio",
+      "url": "https://www.hkac.org.hk/en/calendar_detail/?u=msGDLDKMe-0",
+      "venue": "Hong Kong Arts Centre, 4/F",
+      "organizer": "Hong Kong Arts Centre",
+      "first": "2022-05-25",
+      "last": "2027-05-27",
+      "district": "灣仔區",
+      "region": "hk",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "rules": {},
+      "free": true
+    }
+  ],
+  "HKMoA": [
+    {
+      "id": "hkmoa-tandun",
+      "title": "Tan Dun: Visual Sound",
+      "url": "https://hk.art.museum/en/web/ma/exhibitions-and-events/tandun-visual-sound.html",
+      "venue": "Hong Kong Museum of Art, The Attic, 5/F",
+      "organizer": "HKMoA",
+      "first": "2026-12-04",
+      "last": "2028-01-30",
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "free": true,
+      "rules": {
+        "hours_source_url": "https://hk.art.museum/en/web/ma/visit/opening-hours-and-admission.html",
+        "weekly_closed_days": [
+          4
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "1": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "2": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-05": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "2027-12-24": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "hours_until": "2027-12-31"
+      }
+    }
+  ],
+  "Hong Kong Space Museum": [
+    {
+      "id": "spm-tiangong",
+      "title": "Reaching for the Cosmos: Astronauts’ Log Aboard Tiangong",
+      "url": "https://hk.space.museum/en/web/spm/exhibitions/special-exhibitions/alat.html",
+      "venue": "Hong Kong Space Museum, Foyer",
+      "organizer": "Hong Kong Space Museum",
+      "first": "2026-11-25",
+      "last": "2027-07-19",
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Tech exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "free": true,
+      "rules": {
+        "hours_source_url": "https://hk.space.museum/en/web/spm/visit-and-facilities.html",
+        "weekly_closed_days": [
+          2
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "1": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "3": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "4": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "5": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-05": [
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "2027-12-24": [
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "hours_until": "2027-12-31"
+      }
+    },
+    {
+      "id": "spm-permanent",
+      "title": "Hall of the Cosmos & Hall of Space Exploration",
+      "url": "https://hk.space.museum/en/web/spm/exhibitions/permanent-exhibition.html",
+      "venue": "Hong Kong Space Museum",
+      "organizer": "Hong Kong Space Museum",
+      "first": null,
+      "last": null,
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Tech exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "permanent": true,
+      "rules": {
+        "hours_source_url": "https://hk.space.museum/en/web/spm/visit-and-facilities.html",
+        "weekly_closed_days": [
+          2
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "1": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "3": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "4": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "5": [
+            [
+              "13:00",
+              "21:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-05": [
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "2027-12-24": [
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "hours_until": "2027-12-31"
+      }
+    }
+  ],
+  "Hong Kong Museum of History": [
+    {
+      "id": "mh-kcr",
+      "title": "The Bay Area’s Iron Bond, Home and Nation as One: The Kowloon-Canton Railway Centenary Archive Exhibition",
+      "url": "https://hk.history.museum/en/web/mh/exhibition/The-Kowloon-Canton-Railway-Centenary-Archive-Exhibition.html",
+      "venue": "Hong Kong Museum of History, 1/F Lobby",
+      "organizer": "Hong Kong Museum of History",
+      "first": "2026-12-23",
+      "last": "2027-02-15",
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "History exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "free": true,
+      "rules": {
+        "hours_source_url": "https://hk.history.museum/en/web/mh/plan-your-visit/admission.html",
+        "weekly_closed_days": [
+          2
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "1": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "4": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2027-02-05": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "2027-12-24": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "hours_until": "2027-12-31"
+      }
+    }
+  ],
+  "Hong Kong Science Museum": [
+    {
+      "id": "scm-ocean",
+      "title": "Meet the Ocean",
+      "url": "https://hk.science.museum/en/web/scm/exhibition/ocean2026.html",
+      "venue": "Hong Kong Science Museum, Special Exhibition Hall",
+      "organizer": "Hong Kong Science Museum",
+      "first": "2026-12-18",
+      "last": "2027-04-14",
+      "district": "油尖旺區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Tech exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "price_text": "HK$50 / HK$30 Wed · concessions apply",
+      "rules": {
+        "hours_source_url": "https://hk.science.museum/en/web/scm/visit/opening-hours.html",
+        "weekly_closed_days": [
+          4
+        ],
+        "opening_hours": {
+          "0": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "1": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "2": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "6": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ]
+        },
+        "special_opening_hours": {
+          "2027-01-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-06": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-07": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-26": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-03-29": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-04-05": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-05-13": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-06-09": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-07-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-09-16": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-01": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-10-08": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-25": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-12-27": [
+            [
+              "10:00",
+              "21:00"
+            ]
+          ],
+          "2027-02-05": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "2027-12-24": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ]
+        },
+        "special_closure_dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "hours_until": "2027-12-31"
+      }
+    }
+  ],
+  "HKDI": [
+    {
+      "id": "hkdi-932",
+      "title": "Beyond Boundaries, Thriving Together: Inheritance of design and the city for half a century",
+      "url": "https://hkdi.edu.hk/en/news/news-detail.php?news_id=932&news_type=hkdi_news&page=1",
+      "venue": "HKDI, A810 Graphic Archive",
+      "organizer": "HKDI",
+      "first": "2026-11-17",
+      "last": "2027-03-31",
+      "district": "西貢區",
+      "region": "nt",
+      "exhibition": true,
+      "topic": "Design exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "registration": "Register to visit",
+      "rules": {
+        "weekly_closed_days": [
+          0,
+          6
+        ],
+        "special_closure_dates": [
+          "2027-01-01",
+          "2027-02-06",
+          "2027-02-07",
+          "2027-02-08",
+          "2027-02-09",
+          "2027-03-26",
+          "2027-03-27",
+          "2027-03-29",
+          "2027-04-05",
+          "2027-05-01",
+          "2027-05-13",
+          "2027-06-09",
+          "2027-07-01",
+          "2027-09-16",
+          "2027-10-01",
+          "2027-10-08",
+          "2027-12-25",
+          "2027-12-27"
+        ],
+        "opening_hours": {
+          "1": [
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ],
+          "2": [
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ],
+          "4": [
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "hkdi-929",
+      "title": "MV FEST",
+      "url": "https://hkdi.edu.hk/tc/news/news-detail.php?news_id=929&news_type=events",
+      "venue": "香港知專設計學院地下（第1至3展區）",
+      "organizer": "HKDI",
+      "first": "2026-11-05",
+      "last": "2027-01-15",
+      "district": "西貢區",
+      "region": "nt",
+      "exhibition": true,
+      "topic": "Design exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "free": true,
+      "no_registration": "第1至3展區歡迎公眾免費參觀，毋須預先登記。",
+      "start": "10:00",
+      "end": "19:00",
+      "venue_en": "HKDI G/F · Zones 1–3 only",
+      "rules": {
+        "special_closure_dates": [
+          "2026-12-06",
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-20"
+        ]
+      }
+    }
+  ],
+  "PolyU Design": [
+    {
+      "id": "polyu-transform",
+      "title": "Tran$form - New Value. Shredded Money Exhibition",
+      "url": "https://www.polyu.edu.hk/sd/news-and-events/events/2026/10/31-transform-shredded-money-exhibition/",
+      "venue": "PolyU, Jockey Club Innovation Tower, V510",
+      "organizer": "PolyU Design",
+      "first": "2026-10-30",
+      "last": "2027-02-28",
+      "district": "九龍城區",
+      "region": "kl",
+      "exhibition": true,
+      "topic": "Design exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "registration": "Public visitors must register before visiting.",
+      "rules": {
+        "weekly_closed_days": [
+          0,
+          6
+        ],
+        "special_closure_dates": [
+          "2027-01-01",
+          "2027-02-06",
+          "2027-02-07",
+          "2027-02-08",
+          "2027-02-09",
+          "2027-03-26",
+          "2027-03-27",
+          "2027-03-29",
+          "2027-04-05",
+          "2027-05-01",
+          "2027-05-13",
+          "2027-06-09",
+          "2027-07-01",
+          "2027-09-16",
+          "2027-10-01",
+          "2027-10-08",
+          "2027-12-25",
+          "2027-12-27"
+        ],
+        "opening_hours": {
+          "1": [
+            [
+              "10:00",
+              "12:30"
+            ],
+            [
+              "14:00",
+              "18:00"
+            ]
+          ],
+          "2": [
+            [
+              "10:00",
+              "12:30"
+            ],
+            [
+              "14:00",
+              "18:00"
+            ]
+          ],
+          "3": [
+            [
+              "10:00",
+              "12:30"
+            ],
+            [
+              "14:00",
+              "18:00"
+            ]
+          ],
+          "4": [
+            [
+              "10:00",
+              "12:30"
+            ],
+            [
+              "14:00",
+              "18:00"
+            ]
+          ],
+          "5": [
+            [
+              "10:00",
+              "12:30"
+            ],
+            [
+              "14:00",
+              "18:00"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "HKUST Library": [
+    {
+      "id": "ust-northlandia",
+      "title": "Northlandia in the Making: A Solo Exhibition by Michelle Fung",
+      "url": "https://calendar.hkust.edu.hk/events/northlandia-making-solo-exhibition-michelle-fung",
+      "venue": "HKUST Library G/F Gallery",
+      "organizer": "HKUST Library",
+      "first": "2026-09-29",
+      "last": "2027-01-17",
+      "district": "西貢區",
+      "region": "nt",
+      "exhibition": true,
+      "topic": "Exhibition",
+      "reviewed": "2027-01-01T17:47:00+08:00",
+      "start": "10:00",
+      "end": "18:00",
+      "rules": {
+        "hours_source_url": "https://library.hkust.edu.hk/news-events/events/current-upcoming-events",
+        "special_closure_dates": [
+          "2027-01-01"
+        ]
+      }
+    }
   ]
 }

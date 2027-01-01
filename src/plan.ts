@@ -79,8 +79,11 @@ export function interval(x: Stop) {
   const start = x.arrival ? epoch(x.date, x.arrival) : NaN
   return { start, end: x.minutes ? start + x.minutes * 60000 : NaN }
 }
+import { exhibit, visits } from './lifecycle.ts'
 export const sessionOf = (e: EventData | undefined, x: Stop) =>
-  e?.sessions.find((s) => key(s) === key(x))
+  (e && exhibit(e) ? visits(e, x.date) : e?.sessions)?.find(
+    (s) => key(s) === key(x),
+  )
 export interface Provider {
   direct: typeof distance
   link: typeof routeLink
@@ -120,6 +123,7 @@ export function review(
     if (s) {
       const b = bounds(s)
       if (
+        (s.lastEntry && start > epoch(s.date, s.lastEntry)) ||
         (s.start && (start < b.start || (!s.flex && start !== b.start))) ||
         (s.end && (end > b.end || (!s.flex && end !== b.end)))
       )

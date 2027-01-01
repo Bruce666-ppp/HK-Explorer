@@ -6,7 +6,13 @@ Your City. Your Curiosity. Discover cultural events in Hong Kong, compare eviden
 
 ![HK Explorer discovery page](docs/screenshots/discover.png)
 
-## V0.2 review build
+## V0.3 branch preview
+
+[Release notes and preview](docs/v0.3/README.md) · [Source audit](docs/v0.3/SOURCES.md) · [Desktop](docs/v0.3/discovery.png) · [Mobile](docs/v0.3/mobile.png)
+
+The production link above remains on V0.2. This review branch adds 11 manually reviewed institutions to the existing 6 automatic and 4 manual event providers. Under Interests, expand Event & exhibition dates to filter by type and exhibition phase. Closing and recent-opening sorts use explicit dates. Check the selected day's hours, entry cutoff and source before visiting. The branch snapshot contains 888 programmes, including 28 dated exhibitions.
+
+## V0.2 baseline
 
 The link above points to production. Review this branch locally with Node 24, `npm ci --ignore-scripts`, `npm run build` and `node scripts/serve.mjs`. Open [the local preview](http://127.0.0.1:4177/HK-Explorer/). [Changes, evidence and limitations](docs/v0.2/CHANGELOG.md) · [Screenshots and tests](docs/v0.2/TEST_REPORT.md).
 
