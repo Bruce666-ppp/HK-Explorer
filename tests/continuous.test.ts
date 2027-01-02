@@ -50,7 +50,7 @@ test('multilingual category search and free text use different evidence', () => 
     'Pride',
     '多元共融',
   ]) {
-    assert.ok(interpret(query, initial).categories.includes('lgbtq'), query)
+    assert.ok(interpret(query, initial).categories?.includes('lgbtq'), query)
     assert.ok(matchesText(tagged, query))
     assert.equal(
       matchesText(
