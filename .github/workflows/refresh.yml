@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: hk-explorer-pages
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest

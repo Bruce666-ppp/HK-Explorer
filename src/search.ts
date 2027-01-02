@@ -1,7 +1,9 @@
+import { matchesText } from './keywords.ts'
 import {
   day,
   districts,
   fresh,
+  freshness,
   shift,
   weekday,
   type EventData as Event,
@@ -89,26 +91,8 @@ export function search(
         (!e.district || !q.selectedDistricts.includes(e.district)))
     )
       continue
-    if (
-      q.q.trim() &&
-      ![
-        e.title,
-        e.title_en,
-        e.venue,
-        e.venue_en,
-        e.organizer,
-        e.description,
-        e.description_en,
-        e.address,
-        e.district,
-      ].some(
-        (v) =>
-          v &&
-          (v.toLowerCase().includes(q.q.trim().toLowerCase()) ||
-            t(v).toLowerCase().includes(q.q.trim().toLowerCase())),
-      )
-    )
-      continue
+    if (q.q.trim() && !matchesText(e, q.q)) continue
+    if (e.period_end && Date.parse(e.period_end) <= now) continue
     if (
       q.categories.length &&
       !q.categories.some((c) => e.categories.includes(c))
@@ -200,8 +184,7 @@ export function search(
     if (q.slots.length) why.push(t('日期符合', 'Date fits'))
     if (q.categories.length) why.push(t('興趣符合', 'Interest match'))
     if (e.confidence >= 80) why.push(t('資料較完整', 'More complete record'))
-    if (e.data_freshness === 'stale' || !fresh(e.fetched_at, now))
-      checks.push(t('來源過期', 'Stale source'))
+    if (e.time_conflict) checks.push(t('時刻有差異', 'Time discrepancy'))
     const w = q.weights
     const rank =
       w.time / (1 + Math.max(0, start - now) / 604800000) +
@@ -209,9 +192,7 @@ export function search(
       w.evidence *
         (e.confidence / 100 +
           (e.verification_status === 'third_party' ? -0.12 : 0) +
-          (e.data_freshness === 'stale' || !fresh(e.fetched_at, now)
-            ? -0.35
-            : 0) +
+          (freshness(e.fetched_at, now) === 'old' ? -0.08 : 0) +
           (status(e, now) === 'open' ? 0.1 : 0)) +
       w.distance * (meters === undefined ? 0 : 1 / (1 + meters / 2000)) +
       w.interest *

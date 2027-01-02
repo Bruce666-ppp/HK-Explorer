@@ -23,7 +23,7 @@ import {
   venue,
 } from './Results.tsx'
 import { Details, MapPanel, External } from './Details.tsx'
-import { toggle, fresh, type Tr } from './model.ts'
+import { toggle, stamp, type Tr } from './model.ts'
 import { download, extract, type Suggestion, availability } from './links.ts'
 import type { AppProps } from './main.tsx'
 import './workspace.css'
@@ -279,13 +279,20 @@ export function Content(props: AppProps) {
   const [asking, confirmClear] = useState(false)
   return (
     <>
-      {data.sources.some(
-        (s) => s.error || (s.count > 0 && !fresh(s.at, now)),
-      ) && (
+      <div className="wrap between refresh-status">
+        <small>
+          {t('活動資料最近成功更新', 'Last successful event refresh')} ·{' '}
+          {stamp(data.last_success)} HKT
+        </small>
+        <a href="#settings">{t('來源狀態', 'Source health')} ↗</a>
+      </div>
+      {(data.sources.some((s) => s.method !== 'manual' && s.error) ||
+        !data.last_success ||
+        now - Date.parse(data.last_success) > 12 * 3600000) && (
         <div role="status" className="warn">
           {t(
-            '來源過期或更新失敗，請核對官網。',
-            'Stale or failed source. Check official pages.',
+            '部分來源更新失敗或超過 12 小時未成功更新，請核對官網。',
+            'A feed failed or the last successful refresh was over 12 hours ago. Check sources.',
           )}{' '}
           <a href="#settings">{t('查看狀態', 'Status')}</a>
         </div>

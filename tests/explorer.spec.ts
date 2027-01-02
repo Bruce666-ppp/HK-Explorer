@@ -142,6 +142,7 @@ test('empty, failed request and stale snapshot', async ({ page: p }) => {
     if (mode === 'fail') return r.abort()
     const data = {
       ...snapshot,
+      last_success: '2020-02-02T00:00:00Z',
       events: mode === 'empty' ? [] : snapshot.events,
       sources: snapshot.sources.map((s) => ({
         ...s,
@@ -157,9 +158,7 @@ test('empty, failed request and stale snapshot', async ({ page: p }) => {
   await expect(p.getByText('資料載入失敗', { exact: false })).toBeVisible()
   mode = 'stale'
   await p.getByText('重試').click()
-  await expect(
-    p.getByText('來源過期或更新失敗', { exact: false }),
-  ).toBeVisible()
+  await expect(p.getByText('部分來源更新失敗', { exact: false })).toBeVisible()
 })
 test('key accessibility checks', async ({ page: p }) => {
   await load(p)
@@ -233,6 +232,8 @@ test('three-screen journey with two stops, manual edits and reordering', async (
   await legs.nth(1).getByLabel('往上移').click()
   await expect(legs.first().locator('h3')).toHaveText(name)
   await expect(legs.first().getByLabel('前往本站分鐘')).toHaveValue('35')
+  // Reordering two live suggestions is not necessarily a conflict.
+  await legs.nth(1).getByLabel('到達').fill('')
   await expect(legs.nth(1).getByRole('alert').first()).toBeVisible()
 })
 test('unavailable optional loopback model leaves discovery usable', async ({

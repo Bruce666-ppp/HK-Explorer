@@ -3,7 +3,7 @@ import { availability, safeUrl, verifiedLink } from './links.ts'
 import { useState, useEffect, type ReactNode } from 'react'
 import { ArrowDownUp, CalendarDays, MapPin, ExternalLink } from 'lucide-react'
 import {
-  fresh,
+  updateLabel,
   stamp,
   options,
   keys,
@@ -84,6 +84,13 @@ export function Card({
       </h3>
       <p>
         <CalendarDays />
+        {e.exhibition_start_date && (
+          <>
+            {e.exhibition_start_date} –{' '}
+            {e.exhibition_end_date || t('結束日期未公布', 'End unannounced')}
+            <br />
+          </>
+        )}
         {timing(s, t)}
       </p>
       <p>
@@ -113,15 +120,26 @@ export function Card({
         {evidence(e, t)} · {availability(e, t)}
       </small>
       <div className="by">
-        <a href={e.source_url} target="_blank" rel="noreferrer">
+        <a
+          href={safeUrl(s.listing) || e.source_url}
+          target="_blank"
+          rel="noreferrer"
+        >
           {e.source_name}
           {e.also_from?.map((n) => ' + ' + n)}
           <ExternalLink />
         </a>{' '}
-        · {stamp(e.fetched_at)}{' '}
-        {fresh(e.fetched_at) && e.data_freshness !== 'stale'
-          ? ''
-          : t('已過期', 'Stale')}
+        · {updateLabel(t, e.fetched_at)} {stamp(e.fetched_at)}
+        {e.fallback && t(' · 沿用快照', ' · Cached')}
+        {safeUrl(s.platform_url || e.listing_url) && (
+          <a
+            href={s.platform_url || e.listing_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t('活動平台', 'Listing')} ↗
+          </a>
+        )}
         <div className="wrap">
           {safeUrl(e.official_url) && (
             <a href={e.official_url} target="_blank" rel="noreferrer">

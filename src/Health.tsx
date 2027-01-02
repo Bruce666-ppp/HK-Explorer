@@ -1,5 +1,5 @@
 import { Database, RefreshCw } from 'lucide-react'
-import { fresh, stamp, type Dataset, type Tr } from './model.ts'
+import { updateLabel, stamp, type Dataset, type Tr } from './model.ts'
 export function Health({
   t,
   data,
@@ -35,10 +35,14 @@ export function Health({
           </a>{' '}
           · {s.count} {t('筆', 'records')} ·{' '}
           {s.error
-            ? t('抓取失敗', 'Fetch failed') + ' ' + s.error
-            : !fresh(s.at)
-              ? t('資料過期', 'Stale')
-              : t('近期更新', 'Recent')}
+            ? (s.count
+                ? t('更新失敗，沿用上次資料', 'Refresh failed, cached records')
+                : t('來源不可用', 'Unavailable')) +
+              ' ' +
+              s.error +
+              ' · '
+            : ''}
+          {updateLabel(t, s.at)}
           <br />
           {s.method === 'manual'
             ? t('人工核對', 'Manual review')
@@ -51,8 +55,8 @@ export function Health({
       ))}
       <p>
         {t(
-          '本頁重新讀取已發佈的快照。超過 36 小時會提示過期。未核實即時座位或票務狀態。',
-          'Reload reads the published snapshot. Data older than 36 hours is flagged. No live availability.',
+          '自動來源每 6 小時排程，可能延遲或暫停。人工記錄只在核對時更新。此頁重讀已發佈資料，沒有即時餘票。',
+          'Automatic refreshes are scheduled every six hours and can be delayed or paused. Manual reviews retain their dates. Reload reads published data, not live inventory.',
         )}
       </p>
       <p>

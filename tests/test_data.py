@@ -55,4 +55,4 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(stale["sources"][0]["at"],old["sources"][0]["at"])
         self.assertTrue(stale["sources"][0]["error"])
         self.assertEqual({x["id"] for x in stale["events"]},{x["id"] for x in old["events"]})
-        self.assertTrue(all(x["data_freshness"]=="stale" for x in stale["events"] if x["source_id"]=="lc"))
+        self.assertTrue(all(x["fallback"] for x in stale["events"] if x["source_id"]=="lc"))

@@ -1,3 +1,4 @@
+import { rainbow } from './keywords.ts'
 import { geography } from './geography.ts'
 import {
   day,
@@ -28,7 +29,7 @@ const patterns: Partial<Record<Category, RegExp>> = {
   museum: /博物[館馆]|museum/i,
   food: /美食|food/i,
   friendly: /LGBTQ?\+?[- ]?(友善|friendly)/i,
-  lgbtq: /LGBTQ?\+?(?![Q+]|[- ]?(友善|friendly))|同志影展|酷兒/i,
+  lgbtq: rainbow,
   festival: /節慶|节庆|festival/i,
   sports: /運動|运动|健身|sports|wellness/i,
   market: /市集|快閃|快闪|markets?|pop.up/i,
@@ -111,7 +112,14 @@ export function interpret(
       )
   }
   if (slots.length) p.slots = slots
-  const cats = keys(patterns).filter((c) => patterns[c]!.test(a))
+  const cats = keys(patterns).filter(
+    (c) =>
+      patterns[c]!.test(a) && !(c === 'lgbtq' && patterns.friendly!.test(a)),
+  )
+  if (cats.includes('lgbtq')) {
+    p.q = ''
+    if (/同志[電电]影|同志文化/.test(a)) cats.splice(0, cats.length, 'lgbtq')
+  }
   if (cats.length)
     p.categories = /加上|也要|also/i.test(a)
       ? [...new Set([...q.categories, ...cats])]

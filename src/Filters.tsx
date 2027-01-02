@@ -225,7 +225,7 @@ export function Filters({ q, patch, t, stations }: Props) {
           <Tags />
           {t('活動類型', 'Interests')}
         </h3>
-        <div className="wrap">{cats.slice(0, 7)}</div>
+        <div className="wrap">{cats.slice(0, 8)}</div>
         <details
           open={
             q.categories.some((c) => keys(labels).indexOf(c) > 6) || undefined
@@ -235,7 +235,7 @@ export function Filters({ q, patch, t, stations }: Props) {
             {t('更多類型', 'More interests')}
             <ChevronDown />
           </summary>
-          <div className="wrap">{cats.slice(7)}</div>
+          <div className="wrap">{cats.slice(8)}</div>
         </details>
         <label>
           {t('關鍵字或自訂標籤', 'Keyword or custom tag')}

@@ -4,7 +4,7 @@ import { Bookmark, Copy, ExternalLink, MapPin } from 'lucide-react'
 import { Modal } from './ui.tsx'
 import { money, reserve, timing, title, venue } from './Results.tsx'
 import { bookingReply, routeLink, safeUrl, verifiedLink } from './links.ts'
-import { fresh, labels, pick, stamp, type Session } from './model.ts'
+import { updateLabel, labels, pick, stamp, type Session } from './model.ts'
 import type { Result } from './search.ts'
 import type { Props } from './Filters.tsx'
 export const MapPanel = lazy(() => import('./MapPanel.tsx'))
@@ -87,11 +87,7 @@ export function Details({
     [t('來源記錄', 'Record'), e.raw_source_reference],
     [
       t('最近抓取', 'Last fetched'),
-      stamp(e.fetched_at) +
-        ' HKT · ' +
-        (fresh(e.fetched_at) && e.data_freshness !== 'stale'
-          ? t('近期', 'Recent')
-          : t('過期', 'Stale')),
+      stamp(e.fetched_at) + ' HKT · ' + updateLabel(t, e.fetched_at),
     ],
     [t('來源狀態', 'Source status'), evidence(e, t)],
     [t('最近核對原頁', 'Source page checked'), stamp(e.last_verified_at)],
@@ -111,6 +107,23 @@ export function Details({
           </small>
         </div>
         <h2>{title(e, t)}</h2>
+        {e.exhibition_start_date && (
+          <p>
+            {e.exhibition_start_date} –{' '}
+            {e.exhibition_end_date || t('結束日期未公布', 'End unannounced')}
+          </p>
+        )}
+        {e.time_conflict && (
+          <p className="warn">
+            {t(
+              '不同來源時刻有差異，請核對原頁',
+              'Listed times differ. Confirm with the organizer.',
+            )}
+          </p>
+        )}
+        <External url={s.platform_url || s.listing || e.listing_url}>
+          {t('場次來源', 'Session listing')}
+        </External>
         <p>
           <MapPin /> {venue(e, t)}
         </p>

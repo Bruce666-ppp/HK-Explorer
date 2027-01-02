@@ -20,9 +20,10 @@ class Discovery(unittest.TestCase):
         e=dict(title="人工智能设计工作坊",venue="博物館")
         self.assertTrue({"design","tech","workshop"}.issubset(classify(e)))
         self.assertNotIn("design",classify(dict(title="彩虹",venue="博物館")))
-        for title in ["Rainbow Party","LGBTQ+ friendly","彩虹同樂日"]:
+        for title in ["Pride and Prejudice","Gender equality","Rainbow Party","LGBTQ+ friendly","彩虹同樂日"]:
             self.assertNotIn("lgbtq",classify(dict(title=title)))
-        self.assertIn("lgbtq",classify(dict(title="LGBTQ+ mentoring")))
+        for title in ["LGBTQ+ mentoring","免費LGBTQ+生活","酷兒電影","Gay Dinner"]:
+            self.assertIn("lgbtq",classify(dict(title=title)))
         self.assertIn("language",classify(dict(title="語言交流")))
         self.assertIn("family",classify(dict(title="一家大細去行山")))
 
@@ -59,7 +60,7 @@ class Discovery(unittest.TestCase):
             data,failed=build({},lambda url:b"bad",now,Path(tmp))
             self.assertTrue(failed)
             self.assertEqual(next(s for s in data['sources'] if s['id']=='park')['status'],'fallback')
-            self.assertEqual(next(x for x in data['events'] if x['source_id']=='park')['data_freshness'],'stale')
+            self.assertEqual(next(x for x in data['events'] if x['source_id']=='park')['fallback'],True)
 
     @patch("feeds.time.sleep")
     def test_retry_limit(self,sleep):

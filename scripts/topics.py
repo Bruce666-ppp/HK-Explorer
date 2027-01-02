@@ -46,6 +46,15 @@ def classify(e):
         tags.append("design")
     if re.search(r"博物[館馆]|\bmuseum\b",name+" "+e.get("venue",""),re.I):
         tags.append("museum")
-    if re.search(r"\bLGBT(?:QIA|Q|I)?\+?(?![A-Z+]|[- ]?(?:友善|friendly))|同志影展|同志電影節|酷兒影展|queer film",name,re.I):
+    context=name+" "+desc+ " "+" ".join(e.get("aliases",[]))+" "+" ".join(e.get("tags",[]))
+    explicit=r"(?<![a-zA-Z])LGBT(?:QIA|Q|I)?\+?(?![A-Z+]|[- ]?(?:友善|friendly))|\b(?:queer|gay|lesbian|bisexual|transgender|non.binary)\b|WednesGay|同志(?:影展|[電电]影|文化|社群|遊行|游行)|酷[兒儿]|性[別别]多元|同性[戀恋]|性小[眾众]|性少[數数]|(?:hong kong|gay|queer) pride (?:march|parade|festival)"
+    if re.search(explicit,context,re.I) and not re.search(r"\b(?:gay street|gaylord)\b",name,re.I):
         tags.append("lgbtq")
-    return tags or ["other"]
+    if re.search(r"\b(?:queer book club|book club|WednesGay|gay exclusive dinner|peer support)\b",name,re.I):
+        tags.append("social")
+    for label,key in {"运动":"sports","展览":"art","科技":"tech","技术":"tech","社交":"social","音乐":"music","创业":"startup","美食":"food","亲子":"family"}.items():
+        if label in e.get("tags",[]):
+            tags.append(key)
+    if re.search(r"\b(?:lecture|seminar|drink & draw|art jamming)\b",name,re.I):
+        tags.append("workshop")
+    return list(dict.fromkeys(tags)) or ["other"]

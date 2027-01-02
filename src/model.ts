@@ -5,6 +5,7 @@ export const labels = {
   music: ['音樂', 'Music'],
   show: ['表演', 'Theatre'],
   film: ['電影', 'Cinema'],
+  lgbtq: ['LGBTQ+ 活動', 'LGBTQ+ events'],
   workshop: ['工作坊', 'Workshops'],
   museum: ['博物館', 'Museums'],
   design: ['設計', 'Design'],
@@ -18,7 +19,6 @@ export const labels = {
   friendly: ['LGBTQ+ 友善', 'LGBTQ+ friendly'],
   heritage: ['文化與歷史', 'Culture & heritage'],
   startup: ['創業', 'Entrepreneurship'],
-  lgbtq: ['LGBTQ+ 活動', 'LGBTQ+ events'],
   market: ['市集與快閃', 'Markets & pop-ups'],
   sports: ['運動與健康', 'Sports & wellness'],
   festival: ['節慶', 'Festivals'],
@@ -119,6 +119,8 @@ export type Session = {
   date: string
   start: string | null
   end: string | null
+  platform_url?: string
+  listing?: string
   flex?: boolean
   estimated?: boolean
   url?: string
@@ -165,7 +167,16 @@ export interface EventData extends Partial<Point> {
   last_verified_at?: string
   verification_status?:
     'official' | 'cross_verified' | 'third_party' | 'unverified'
-  data_freshness?: 'recent' | 'stale'
+  data_freshness?: 'recent' | 'normal' | 'check' | 'old' | 'unknown'
+  tags?: string[]
+  aliases?: string[]
+  listing_url?: string
+  exhibition_start_date?: string
+  exhibition_end_date?: string
+  period_start?: string
+  period_end?: string
+  time_conflict?: boolean
+  fallback?: boolean
   confidence: number
   source_type: string
   last_seen_at: string
@@ -181,6 +192,8 @@ export interface EventData extends Partial<Point> {
   social?: string
 }
 export interface Source {
+  id?: string
+  status?: string
   name: string
   url: string
   at: string
@@ -192,6 +205,8 @@ export interface Source {
   stale?: boolean
 }
 export interface Dataset {
+  last_success?: string
+  attempt?: string
   version: number
   events: EventData[]
   stations: Station[]
@@ -294,6 +309,28 @@ export const stamp = (s?: string) =>
         .slice(0, 16)
         .replace('T', ' ')
     : '—'
+export function freshness(s?: string, now = Date.now()) {
+  const age = (now - Date.parse(s || '')) / 3600000
+  return !Number.isFinite(age) || age < 0
+    ? 'unknown'
+    : age <= 24
+      ? 'recent'
+      : age < 72
+        ? 'normal'
+        : age <= 168
+          ? 'check'
+          : 'old'
+}
+export function updateLabel(t: Tr, s?: string, now = Date.now()) {
+  return {
+    recent: t('近期更新', 'Recently updated'),
+    normal: t('上次更新', 'Last updated'),
+    check: t('出發前請核對官網', 'Check before visiting'),
+    old: t('超過 7 天未更新', 'Not updated for over 7 days'),
+    unknown: t('更新時間未知', 'Update time unknown'),
+  }[freshness(s, now)]
+}
+// Ticket evidence has its own expiry, independent of catalogue freshness.
 export const fresh = (s?: string, now = Date.now()) =>
   !!s && now - Date.parse(s) < 36 * 3600000 && Date.parse(s) <= now + 60000
 export const asset = import.meta.env?.BASE_URL || '/HK-Explorer/'

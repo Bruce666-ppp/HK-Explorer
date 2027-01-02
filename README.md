@@ -6,11 +6,11 @@ Your City. Your Curiosity. Discover cultural events in Hong Kong, compare eviden
 
 ![HK Explorer discovery page](docs/screenshots/discover.png)
 
-## V0.2 review build
+## Continuous discovery
 
 The link above points to production. Review this branch locally with Node 24, `npm ci --ignore-scripts`, `npm run build` and `node scripts/serve.mjs`. Open [the local preview](http://127.0.0.1:4177/HK-Explorer/). [Changes, evidence and limitations](docs/v0.2/CHANGELOG.md) · [Screenshots and tests](docs/v0.2/TEST_REPORT.md).
 
-Six automatic feeds (LCSD, URBTIX, DPO, HKSTP, CSTB and HKPL) are supplemented by dated HKDC, PMQ, Encompass HK and Meetup listings. Multilingual rules match multiple subjects using titles, source codes and specific phrases. Cards distinguish source provenance, freshness, registration requirements and unknown inventory. See Settings for refresh history.
+Eleven automatic calendars include LCSD, URBTIX, DPO, HKSTP, CSTB, HKPL, HKUST, devs.hk, The New Normal HK, Yat's List and PRISM HK. Fifteen manually checked sources retain their original verification dates. [Feed details](docs/REFRESH.md). Multilingual rules match multiple subjects using titles, source codes and specific phrases. Cards distinguish source provenance, freshness, registration requirements and unknown inventory. See Settings for refresh history.
 
 Toggle regions or individual districts across all 18. Clear halts results. Select several modes, search the 97-station snapshot and choose a one-way time preference. Trip times remain unknown. Manual origins stay on the page. Discovery uses local data and offers external directories for scarce results. Future work includes source renewal and licensed transit routing.
 
@@ -45,11 +45,11 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Windows uses installed Chrome by default. CI can set `HK_CHROME=1` to use Chrome. A failed feed retains eligible cached entries with a stale flag. Other feeds can still refresh. A record can contain dates with no known time. The feed is neither a seat inventory nor a guarantee of opening hours. Weather only appears on outdoor searches when available. Local rules work without AI. Optional Ollama explanations are restricted to loopback. See [privacy and operation](SECURITY.md) and [costs](docs/COSTS.md).
+Windows uses installed Chrome by default. CI can set `HK_CHROME=1` to use Chrome. A failed feed retains eligible cached entries with a fallback flag. Other feeds can still refresh. A record can contain dates with no known time. The feed is neither a seat inventory nor a guarantee of opening hours. Weather only appears on outdoor searches when available. Local rules work without AI. Optional Ollama explanations are restricted to loopback. See [privacy and operation](SECURITY.md) and [costs](docs/COSTS.md).
 
 ## Release
 
-The [Pages workflow](.github/workflows/pages.yml) publishes the contents of `dist` at the repository site root. Main pushes publish the tested snapshot. Daily runs at 22:40 UTC (06:40 HKT the next day) and manual dispatch refresh the official feeds before validation and deployment. Failed runs leave the last successful release in place. See [operations](docs/HANDOFF.md) and [release notes](docs/RELEASE_NOTES.md).
+The [Pages workflow](.github/workflows/pages.yml) publishes the contents of `dist` at the repository site root. Main pushes, manual dispatch and scheduled runs at 00:17, 06:17, 12:17 and 18:17 UTC refresh feeds before validation and deployment. Scheduled jobs can be delayed or suspended. Failed runs leave the last successful release in place. See [operations](docs/HANDOFF.md) and [release notes](docs/RELEASE_NOTES.md).
 
 ## Acknowledgements
 

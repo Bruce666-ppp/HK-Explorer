@@ -1,5 +1,6 @@
 """Public feeds plus small, dated editorial transcriptions. No page scraping."""
 import csv
+from lifecycle import period, from_listing
 import io
 import json
 import re
@@ -82,6 +83,8 @@ def park(raw,urls,now):
     rows = json.loads(raw["park"])["value"]
     out = []
     for x in rows:
+        if re.search(r"拉斯維加斯|三藩市|Las Vegas|San Francisco", (x.get("event_title_TC") or "")+" "+(x.get("event_title_EN") or ""),re.I):
+            continue
         link = official(x["event_link_TC"] or x["event_link_EN"] or "")
         if not link or not re.fullmatch(r"https://www\.hkstp\.org/[^/]+/.+/events/[\w-]+/?",link):
             continue
@@ -134,6 +137,7 @@ def library(raw,urls,now):
             continue
         start,end = [date(*map(int,v)) for v in dates]
         e = common("lib-"+m[1],field(x,"title"),"",venue[1].strip(),"","","HKPL",urls["library"],now)
+        period(e,str(start),str(end),urls["library"],str(start)+" – "+str(end),now)
         e.update(official_url=link,sessions=[dict(date=str(d),start=None,end=None) for d in span(start,end,now)])
         if e["sessions"]:
             out.append(e)
@@ -163,6 +167,15 @@ def editorial(source,now):
             e["space"]="online"
         if x.get("district"):
             e.update(district=x["district"],region=x["region"])
+        if x.get("no_registration"):
+            e.update(booking_required="no",booking_evidence=x["no_registration"])
+        if x.get("price_text"):
+            e.update(price_text=x["price_text"])
+        if x.get("exhibition") or ("last" in x and "art" in e["categories"]):
+            from_listing(e,x,now)
+            if e["sessions"]:
+                out.append(e)
+            continue
         for d in span(date.fromisoformat(x["first"]),date.fromisoformat(x.get("last",x["first"])),now):
             if d.weekday()==x.get("closed") and str(d) not in x.get("exceptions",[]):
                 continue
